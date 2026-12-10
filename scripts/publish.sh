@@ -4,7 +4,11 @@
 # lists it in the catalog (SITE/catalog.json) with its icon, README, changelog and
 # screenshots copied to SITE/<id>/, and makes SITE/revoked.json when missing.
 #
+# A language extension (`languages/<id>`) goes in SITE/languages.json instead, which Chita
+# reads to download code colors when a file needs them; nothing of it goes on the site.
+#
 #   scripts/publish.sh extensions/<id> SITE
+#   scripts/publish.sh languages/<id> SITE
 #
 # Environment: STORE_KEY_FILE (the key; CI writes the secret to a file only this user
 # reads), GH_TOKEN (to create the release).
@@ -24,6 +28,9 @@ id="$(field id)"
 version="$(field version)"
 name="$(field name)"
 tag="$id-$version"
+language="$(python3 -c 'import json,sys; print(1 if json.load(open(sys.argv[1])).get("contributes",{}).get("languages") else 0)' "$dir/extension.json")"
+listing="$site/catalog.json"
+[ "$language" = 1 ] && listing="$site/languages.json"
 
 out="$(mktemp -d)"
 trap 'rm -rf "$out"' EXIT
@@ -38,8 +45,8 @@ try:
     c = json.load(open(sys.argv[1]))
 except Exception:
     sys.exit(0)
-print(next((e["version"] for e in c.get("extensions", []) if e["id"] == sys.argv[2]), ""))
-' "$site/catalog.json" "$id")"
+print(next((e["version"] for e in c.get("extensions", c.get("packs", [])) if e["id"] == sys.argv[2]), ""))
+' "$listing" "$id")"
 if gh release view "$tag" --repo "$repo" >/dev/null 2>&1; then
   if [ "$listed" = "$version" ]; then
     echo "$tag is published already"
@@ -65,6 +72,13 @@ else
   gh release create "$tag" "$package" --repo "$repo" --title "$name $version" --notes-file "$notes"
 fi
 "$chita" ext check "$package"
+
+if [ "$language" = 1 ]; then
+  # Listed in languages.json next to the catalog (the tool sees it's a language extension).
+  "$chita" ext catalog --list "$site/catalog.json" --key "$key" "$package" --url "$url"
+  echo "published $tag"
+  exit 0
+fi
 
 # Who contributed, from the folder's history (names; GitHub's noreply addresses carry the
 # login, taken when there).

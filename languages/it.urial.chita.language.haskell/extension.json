@@ -1,0 +1,20 @@
+{
+  "id": "it.urial.chita.language.haskell",
+  "name": "Haskell",
+  "version": "1.0.0",
+  "author": "Chita",
+  "description": "Colors for Haskell code in previews and diffs.",
+  "module": "chita_language_haskell.wasm",
+  "contributes": {
+    "languages": [
+      {
+        "name": "Haskell",
+        "extensions": [
+          "hs",
+          "hs-boot"
+        ],
+        "files": []
+      }
+    ]
+  }
+}

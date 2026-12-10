@@ -1,0 +1,21 @@
+{
+  "id": "it.urial.chita.language.cmake",
+  "name": "CMake",
+  "version": "1.0.0",
+  "author": "Chita",
+  "description": "Colors for CMake code in previews and diffs.",
+  "module": "chita_language_cmake.wasm",
+  "contributes": {
+    "languages": [
+      {
+        "name": "CMake",
+        "extensions": [
+          "cmake"
+        ],
+        "files": [
+          "CMakeLists.txt"
+        ]
+      }
+    ]
+  }
+}

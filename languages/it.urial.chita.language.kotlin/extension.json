@@ -1,0 +1,20 @@
+{
+  "id": "it.urial.chita.language.kotlin",
+  "name": "Kotlin",
+  "version": "1.0.0",
+  "author": "Chita",
+  "description": "Colors for Kotlin code in previews and diffs.",
+  "module": "chita_language_kotlin.wasm",
+  "contributes": {
+    "languages": [
+      {
+        "name": "Kotlin",
+        "extensions": [
+          "kt",
+          "kts"
+        ],
+        "files": []
+      }
+    ]
+  }
+}

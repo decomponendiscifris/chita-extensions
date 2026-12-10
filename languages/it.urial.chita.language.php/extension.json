@@ -1,0 +1,24 @@
+{
+  "id": "it.urial.chita.language.php",
+  "name": "PHP",
+  "version": "1.0.0",
+  "author": "Chita",
+  "description": "Colors for PHP code in previews and diffs.",
+  "module": "chita_language_php.wasm",
+  "contributes": {
+    "languages": [
+      {
+        "name": "PHP",
+        "extensions": [
+          "php",
+          "phtml",
+          "php3",
+          "php4",
+          "php5",
+          "phps"
+        ],
+        "files": []
+      }
+    ]
+  }
+}

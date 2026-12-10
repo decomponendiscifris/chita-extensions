@@ -1,0 +1,20 @@
+[package]
+name = "chita-language-powershell"
+description = "PowerShell colors for Chita's previews and diffs: a language extension"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+# Public, like the SDK: the store's repository builds and publishes it.
+license = "MIT"
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+chita-ext-sdk = { path = "../../sdk/rust" }
+chita-highlight = { path = "../../sdk/highlight", default-features = false }
+tree-sitter-powershell = "=0.26.6"
+
+[lints]
+workspace = true

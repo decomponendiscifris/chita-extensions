@@ -1,0 +1,19 @@
+{
+  "id": "it.urial.chita.language.sql",
+  "name": "SQL",
+  "version": "1.0.0",
+  "author": "Chita",
+  "description": "Colors for SQL code in previews and diffs.",
+  "module": "chita_language_sql.wasm",
+  "contributes": {
+    "languages": [
+      {
+        "name": "SQL",
+        "extensions": [
+          "sql"
+        ],
+        "files": []
+      }
+    ]
+  }
+}

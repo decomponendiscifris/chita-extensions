@@ -1,0 +1,19 @@
+{
+  "id": "it.urial.chita.language.nix",
+  "name": "Nix",
+  "version": "1.0.0",
+  "author": "Chita",
+  "description": "Colors for Nix code in previews and diffs.",
+  "module": "chita_language_nix.wasm",
+  "contributes": {
+    "languages": [
+      {
+        "name": "Nix",
+        "extensions": [
+          "nix"
+        ],
+        "files": []
+      }
+    ]
+  }
+}

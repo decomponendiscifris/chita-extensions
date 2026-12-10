@@ -1,0 +1,22 @@
+{
+  "id": "it.urial.chita.language.ini",
+  "name": "INI",
+  "version": "1.0.0",
+  "author": "Chita",
+  "description": "Colors for INI code in previews and diffs.",
+  "module": "chita_language_ini.wasm",
+  "contributes": {
+    "languages": [
+      {
+        "name": "INI",
+        "extensions": [
+          "ini"
+        ],
+        "files": [
+          ".editorconfig",
+          ".gitconfig"
+        ]
+      }
+    ]
+  }
+}

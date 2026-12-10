@@ -3,12 +3,14 @@
 #
 #   scripts/check.sh extensions/<id> [BASE]    BASE: a git ref to compare the version with
 #                                              (CI: the pull request's base)
+#   scripts/check.sh languages/<id> [BASE]     a language extension (Chita's own, code colors)
 #
 # Environment: PR_AUTHOR (CI: the pull request's author, for io.github ids).
 #
 # Read the manifest as Chita does; refuse `network` (not brokered yet); check the id's
-# claim; the version must have moved from BASE; build; the module at most 8 MB; the Rust
-# tests. Everything goes to the job summary when there is one.
+# claim; the version must have moved from BASE; build; the module at most 8 MB (16 MB for a
+# language extension: a grammar's tables are large); the Rust tests. Everything goes to the
+# job summary when there is one.
 set -euo pipefail
 
 if ! command -v cargo >/dev/null && [ -f "$HOME/.cargo/env" ]; then
@@ -32,6 +34,12 @@ fail() { say "FAIL: $*"; exit 1; }
 field() { python3 -c 'import json,sys; v=json.load(open(sys.argv[1])); print(v.get(sys.argv[2],""))' "$manifest" "$1"; }
 id="$(field id)"
 version="$(field version)"
+# A language extension: what colors a language's code in Chita's previews and diffs. The
+# store doesn't show it (Chita downloads it when a file needs it), so no README or icon.
+language="$(python3 -c 'import json,sys; print(1 if json.load(open(sys.argv[1])).get("contributes",{}).get("languages") else 0)' "$manifest")"
+if [ "$language" = 1 ]; then
+  limit=$((16 * 1024 * 1024))
+fi
 say "## $dir"
 say ""
 say '```'
@@ -70,12 +78,16 @@ if [ -n "$base" ] && git -C "$root" cat-file -e "$base:$manifest" 2>/dev/null; t
 fi
 if [ -f "$dir/CHANGELOG.md" ]; then
   grep -q "$version" "$dir/CHANGELOG.md" || fail "CHANGELOG.md doesn't mention $version"
-else
+elif [ "$language" != 1 ]; then
   say "- no CHANGELOG.md (add one: a line per version)"
 fi
 
 # What the store shows: a README (required), an icon (512×512 PNG when there), screenshots
-# (PNG, when there), categories (recommended).
+# (PNG, when there), categories (recommended). Nothing for a language extension.
+if [ "$language" = 1 ]; then
+  [ -f "$dir/LICENSES.txt" ] || fail "no LICENSES.txt: the grammar's licence goes in the module"
+  say "- a language extension: not shown in the store"
+else
 [ -f "$dir/README.md" ] || fail "no README.md: the store shows it on the extension's page"
 if [ -f "$dir/icon.png" ]; then
   w="$(sips -g pixelWidth "$dir/icon.png" | awk '/pixelWidth/ {print $2}')"
@@ -93,6 +105,7 @@ if [ -d "$dir/screenshots" ]; then
 fi
 categories="$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1])).get("categories",[])))' "$manifest")"
 [ "$categories" != "0" ] || say "- no categories (the store files it under Other; name up to three)"
+fi
 
 # Readable source only.
 if find "$dir" -type f \( -name '*.wasm' -o -name '*.a' -o -name '*.so' -o -name '*.dylib' -o -name '*.o' \) -not -path '*/node_modules/*' -not -path '*/dist/*' -not -path '*/build/*' -not -path '*/target/*' | grep -q .; then

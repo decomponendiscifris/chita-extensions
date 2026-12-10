@@ -1,0 +1,23 @@
+{
+  "id": "it.urial.chita.language.dockerfile",
+  "name": "Dockerfile",
+  "version": "1.0.0",
+  "author": "Chita",
+  "description": "Colors for Dockerfile code in previews and diffs.",
+  "module": "chita_language_dockerfile.wasm",
+  "contributes": {
+    "languages": [
+      {
+        "name": "Dockerfile",
+        "extensions": [
+          "dockerfile",
+          "containerfile"
+        ],
+        "files": [
+          "Dockerfile",
+          "Containerfile"
+        ]
+      }
+    ]
+  }
+}

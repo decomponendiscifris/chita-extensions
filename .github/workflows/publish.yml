@@ -1,13 +1,14 @@
 name: Publish
 
-# Merges to main: every extension whose version isn't released yet is built from the
-# reviewed source, packed and signed with the store's key, published as a release
-# (<id>-<version>) and listed in the signed catalog on the pages branch. The key is a
+# Merges to main: every extension (and language extension) whose version isn't released yet
+# is built from the reviewed source, packed and signed with the store's key, published as a
+# release (<id>-<version>) and listed in the signed catalog on the pages branch (language
+# extensions in languages.json, next to it). The key is a
 # secret of the `store` environment, which only this branch may use.
 on:
   push:
     branches: [main]
-    paths: [extensions/**, sdk/**, scripts/**, .github/workflows/publish.yml]
+    paths: [extensions/**, languages/**, sdk/**, scripts/**, .github/workflows/publish.yml]
   # Once a day: the download counts in the catalog (scripts/downloads.sh).
   schedule:
     - cron: "17 4 * * *"
@@ -24,7 +25,7 @@ jobs:
   publish:
     name: Build, sign, release, list
     runs-on: macos-15
-    timeout-minutes: 40
+    timeout-minutes: 120
     environment: store
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -36,6 +37,15 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Fetch the author's tools
         run: scripts/tool.sh
+      - name: A clang that builds for WebAssembly
+        # Apple's clang on this image has no WebAssembly target; the language extensions'
+        # grammars are C, so they're compiled with Homebrew's LLVM.
+        run: |
+          set -euo pipefail
+          llvm="$(brew --prefix llvm@18 2>/dev/null || true)"
+          [ -x "$llvm/bin/clang" ] || { brew install llvm; llvm="$(brew --prefix llvm)"; }
+          "$llvm/bin/clang" --version | head -1
+          echo "CC_wasm32_unknown_unknown=$llvm/bin/clang" >> "$GITHUB_ENV"
       - name: Check out the pages branch
         run: |
           set -euo pipefail
@@ -55,7 +65,7 @@ jobs:
           key="$(mktemp)"
           printf '%s\n' "$STORE_KEY" > "$key"
           export STORE_KEY_FILE="$key"
-          for dir in extensions/*/; do
+          for dir in extensions/*/ languages/*/; do
             scripts/publish.sh "$dir" site
           done
           scripts/downloads.sh site

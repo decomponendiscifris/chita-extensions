@@ -1,0 +1,19 @@
+{
+  "id": "it.urial.chita.language.protobuf",
+  "name": "Protocol Buffers",
+  "version": "1.0.0",
+  "author": "Chita",
+  "description": "Colors for Protocol Buffers code in previews and diffs.",
+  "module": "chita_language_protobuf.wasm",
+  "contributes": {
+    "languages": [
+      {
+        "name": "Protocol Buffers",
+        "extensions": [
+          "proto"
+        ],
+        "files": []
+      }
+    ]
+  }
+}
