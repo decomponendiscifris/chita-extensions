@@ -138,8 +138,7 @@ pub fn configure(
 ) -> Result<HighlightConfiguration, tree_sitter::QueryError> {
     let names: Vec<&str> = CAPTURES.iter().map(|(name, _)| *name).collect();
     let highlights = with_regexes(&without_spelling(highlights));
-    let mut config =
-        HighlightConfiguration::new(language, name, &highlights, injections, locals)?;
+    let mut config = HighlightConfiguration::new(language, name, &highlights, injections, locals)?;
     config.configure(&names);
     Ok(config)
 }
@@ -213,7 +212,9 @@ fn with_regexes(query: &str) -> String {
                     out.push(c);
                 }
                 '%' => {
-                    let Some((_, class)) = chars.next() else { break };
+                    let Some((_, class)) = chars.next() else {
+                        break;
+                    };
                     let set = match class {
                         'a' => "A-Za-z",
                         'd' => "0-9",

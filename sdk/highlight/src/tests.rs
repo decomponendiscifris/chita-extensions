@@ -149,7 +149,9 @@ fn captures_about_spelling_are_left_out() {
 #[test]
 fn lua_patterns_become_regexes() {
     assert_eq!(
-        with_regexes(r#"((x) @a (#lua-match? @a "^#!/")) ((y) @b (#not-lua-match? @b "^[%u_][%u%d_]*$")) (#lua-match? @c "^%.%d+$")"#),
+        with_regexes(
+            r#"((x) @a (#lua-match? @a "^#!/")) ((y) @b (#not-lua-match? @b "^[%u_][%u%d_]*$")) (#lua-match? @c "^%.%d+$")"#
+        ),
         r#"((x) @a (#match? @a "^#!/")) ((y) @b (#not-match? @b "^[A-Z_][A-Z0-9_]*$")) (#match? @c "^\\.[0-9]+$")"#
     );
     assert_eq!(with_regexes("(#match? @a \"x\")"), "(#match? @a \"x\")");

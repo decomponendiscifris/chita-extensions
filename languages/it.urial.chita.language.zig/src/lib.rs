@@ -39,7 +39,8 @@ mod tests {
 
     #[test]
     fn colors_zig() {
-        let source = "// note\nconst std = @import(\"std\");\npub fn main() void { const x: u8 = 1; }";
+        let source =
+            "// note\nconst std = @import(\"std\");\npub fn main() void { const x: u8 = 1; }";
         has(source, config(), 0, "// note", Style::Comment);
         has(source, config(), 1, "const", Style::Keyword);
         has(source, config(), 1, "\"std\"", Style::String);
