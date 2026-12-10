@@ -1,0 +1,438 @@
+{
+  "issued": "2026-12-10T10:53:49Z",
+  "packs": [
+    {
+      "id": "it.urial.chita.language.cmake",
+      "version": "1.0.0",
+      "api": 1,
+      "languages": [
+        {
+          "name": "CMake",
+          "extensions": [
+            "cmake"
+          ],
+          "files": [
+            "CMakeLists.txt"
+          ]
+        }
+      ],
+      "url": "https://github.com/decomponendiscifris/chita-extensions/releases/download/it.urial.chita.language.cmake-1.0.0/it.urial.chita.language.cmake-1.0.0.chitaext",
+      "sha256": "5cebb48547757434f7795e69c98f7379ea7aa7aa4e0ea4087e02a740463bddef",
+      "size": 443816
+    },
+    {
+      "id": "it.urial.chita.language.csharp",
+      "version": "1.0.0",
+      "api": 1,
+      "languages": [
+        {
+          "name": "C#",
+          "extensions": [
+            "cs",
+            "csx"
+          ],
+          "files": []
+        }
+      ],
+      "url": "https://github.com/decomponendiscifris/chita-extensions/releases/download/it.urial.chita.language.csharp-1.0.0/it.urial.chita.language.csharp-1.0.0.chitaext",
+      "sha256": "a96c4f0bf10613ff964ad09bb2777d4164c7b88ddafc5392062ca9dfc7291ec8",
+      "size": 836491
+    },
+    {
+      "id": "it.urial.chita.language.dart",
+      "version": "1.0.0",
+      "api": 1,
+      "languages": [
+        {
+          "name": "Dart",
+          "extensions": [
+            "dart"
+          ],
+          "files": []
+        }
+      ],
+      "url": "https://github.com/decomponendiscifris/chita-extensions/releases/download/it.urial.chita.language.dart-1.0.0/it.urial.chita.language.dart-1.0.0.chitaext",
+      "sha256": "dbe8d391b86110d0a18438e5c29b3f4c8b1bbe408193243f05e3c64156cd1168",
+      "size": 558408
+    },
+    {
+      "id": "it.urial.chita.language.dockerfile",
+      "version": "1.0.0",
+      "api": 1,
+      "languages": [
+        {
+          "name": "Dockerfile",
+          "extensions": [
+            "dockerfile",
+            "containerfile"
+          ],
+          "files": [
+            "Dockerfile",
+            "Containerfile"
+          ]
+        }
+      ],
+      "url": "https://github.com/decomponendiscifris/chita-extensions/releases/download/it.urial.chita.language.dockerfile-1.0.0/it.urial.chita.language.dockerfile-1.0.0.chitaext",
+      "sha256": "58f5ddab88c1f091c2b3b9aadd761f4a76c23b18420409450c4ba705d955c01d",
+      "size": 449759
+    },
+    {
+      "id": "it.urial.chita.language.elixir",
+      "version": "1.0.0",
+      "api": 1,
+      "languages": [
+        {
+          "name": "Elixir",
+          "extensions": [
+            "ex",
+            "exs",
+            "heex",
+            "leex"
+          ],
+          "files": []
+        }
+      ],
+      "url": "https://github.com/decomponendiscifris/chita-extensions/releases/download/it.urial.chita.language.elixir-1.0.0/it.urial.chita.language.elixir-1.0.0.chitaext",
+      "sha256": "cb696a42d3c0be14019b3ee0ef2dde50b536e5a367b4ca0cb6294b6fa459ef94",
+      "size": 587773
+    },
+    {
+      "id": "it.urial.chita.language.erlang",
+      "version": "1.0.0",
+      "api": 1,
+      "languages": [
+        {
+          "name": "Erlang",
+          "extensions": [
+            "erl",
+            "hrl"
+          ],
+          "files": [
+            "rebar.config"
+          ]
+        }
+      ],
+      "url": "https://github.com/decomponendiscifris/chita-extensions/releases/download/it.urial.chita.language.erlang-1.0.0/it.urial.chita.language.erlang-1.0.0.chitaext",
+      "sha256": "bfd6a75a64b986420b2cf6f462c276a5c8fc89f59ca04623a94291d19fb179c1",
+      "size": 493234
+    },
+    {
+      "id": "it.urial.chita.language.fortran",
+      "version": "1.0.0",
+      "api": 1,
+      "languages": [
+        {
+          "name": "Fortran",
+          "extensions": [
+            "f90",
+            "f95",
+            "f03",
+            "f08",
+            "f",
+            "for"
+          ],
+          "files": []
+        }
+      ],
+      "url": "https://github.com/decomponendiscifris/chita-extensions/releases/download/it.urial.chita.language.fortran-1.0.0/it.urial.chita.language.fortran-1.0.0.chitaext",
+      "sha256": "f5d3c7f1321f0c9d9ffdd7549029a2cff484c8b7fb0f4dbeb3cc519811bdc005",
+      "size": 797508
+    },
+    {
+      "id": "it.urial.chita.language.haskell",
+      "version": "1.0.0",
+      "api": 1,
+      "languages": [
+        {
+          "name": "Haskell",
+          "extensions": [
+            "hs",
+            "hs-boot"
+          ],
+          "files": []
+        }
+      ],
+      "url": "https://github.com/decomponendiscifris/chita-extensions/releases/download/it.urial.chita.language.haskell-1.0.0/it.urial.chita.language.haskell-1.0.0.chitaext",
+      "sha256": "5c62528cea4aec86d428e1ba2dab8dd94599d9a326fd6f98bf93a866d3762c0f",
+      "size": 734037
+    },
+    {
+      "id": "it.urial.chita.language.ini",
+      "version": "1.0.0",
+      "api": 1,
+      "languages": [
+        {
+          "name": "INI",
+          "extensions": [
+            "ini"
+          ],
+          "files": [
+            ".editorconfig",
+            ".gitconfig"
+          ]
+        }
+      ],
+      "url": "https://github.com/decomponendiscifris/chita-extensions/releases/download/it.urial.chita.language.ini-1.0.0/it.urial.chita.language.ini-1.0.0.chitaext",
+      "sha256": "1d534e7235dc9a9aa5ea2d94e92e246a98a8ccc7f6c0e530e5d0c8eed8b582a3",
+      "size": 433786
+    },
+    {
+      "id": "it.urial.chita.language.kotlin",
+      "version": "1.0.0",
+      "api": 1,
+      "languages": [
+        {
+          "name": "Kotlin",
+          "extensions": [
+            "kt",
+            "kts"
+          ],
+          "files": []
+        }
+      ],
+      "url": "https://github.com/decomponendiscifris/chita-extensions/releases/download/it.urial.chita.language.kotlin-1.0.0/it.urial.chita.language.kotlin-1.0.0.chitaext",
+      "sha256": "3e132b14432ebf2b32c465869303d1e8c07b72ea8cfc44682be66a661fdddda1",
+      "size": 821602
+    },
+    {
+      "id": "it.urial.chita.language.lua",
+      "version": "1.0.0",
+      "api": 1,
+      "languages": [
+        {
+          "name": "Lua",
+          "extensions": [
+            "lua"
+          ],
+          "files": [
+            ".luacheckrc"
+          ]
+        }
+      ],
+      "url": "https://github.com/decomponendiscifris/chita-extensions/releases/download/it.urial.chita.language.lua-1.0.0/it.urial.chita.language.lua-1.0.0.chitaext",
+      "sha256": "c17ca7aa4cded452da65809fecafcc64487a29e2abffa5acd712931e7ede117b",
+      "size": 438991
+    },
+    {
+      "id": "it.urial.chita.language.makefile",
+      "version": "1.0.0",
+      "api": 1,
+      "languages": [
+        {
+          "name": "Makefile",
+          "extensions": [
+            "mk",
+            "mak",
+            "make"
+          ],
+          "files": [
+            "Makefile",
+            "GNUmakefile"
+          ]
+        }
+      ],
+      "url": "https://github.com/decomponendiscifris/chita-extensions/releases/download/it.urial.chita.language.makefile-1.0.0/it.urial.chita.language.makefile-1.0.0.chitaext",
+      "sha256": "81af40220d5eba99d5c46bd8364095f54f6880a0e81d4cadabbe275776e5d38b",
+      "size": 462092
+    },
+    {
+      "id": "it.urial.chita.language.nix",
+      "version": "1.0.0",
+      "api": 1,
+      "languages": [
+        {
+          "name": "Nix",
+          "extensions": [
+            "nix"
+          ],
+          "files": []
+        }
+      ],
+      "url": "https://github.com/decomponendiscifris/chita-extensions/releases/download/it.urial.chita.language.nix-1.0.0/it.urial.chita.language.nix-1.0.0.chitaext",
+      "sha256": "cf9973cf74f2cf11a5a3a9874a272d117675c00a7096d5eba34f5d2e112c8ba7",
+      "size": 443095
+    },
+    {
+      "id": "it.urial.chita.language.ocaml",
+      "version": "1.0.0",
+      "api": 1,
+      "languages": [
+        {
+          "name": "OCaml",
+          "extensions": [
+            "ml"
+          ],
+          "files": []
+        }
+      ],
+      "url": "https://github.com/decomponendiscifris/chita-extensions/releases/download/it.urial.chita.language.ocaml-1.0.0/it.urial.chita.language.ocaml-1.0.0.chitaext",
+      "sha256": "04bfca872e51b5584b73287bd8014b7161cb7df45920e2fa704a42a31b720b9a",
+      "size": 831984
+    },
+    {
+      "id": "it.urial.chita.language.php",
+      "version": "1.0.0",
+      "api": 1,
+      "languages": [
+        {
+          "name": "PHP",
+          "extensions": [
+            "php",
+            "phtml",
+            "php3",
+            "php4",
+            "php5",
+            "phps"
+          ],
+          "files": []
+        }
+      ],
+      "url": "https://github.com/decomponendiscifris/chita-extensions/releases/download/it.urial.chita.language.php-1.0.0/it.urial.chita.language.php-1.0.0.chitaext",
+      "sha256": "ed6d1e13b913b1cf401aa749e38c9a588f85b3cde8cd1ae44920fa6b9a9f6cce",
+      "size": 531811
+    },
+    {
+      "id": "it.urial.chita.language.powershell",
+      "version": "1.0.0",
+      "api": 1,
+      "languages": [
+        {
+          "name": "PowerShell",
+          "extensions": [
+            "ps1",
+            "psm1",
+            "psd1"
+          ],
+          "files": []
+        }
+      ],
+      "url": "https://github.com/decomponendiscifris/chita-extensions/releases/download/it.urial.chita.language.powershell-1.0.0/it.urial.chita.language.powershell-1.0.0.chitaext",
+      "sha256": "c284395955d77c8852e605a3a0cb584fb109e16c979b3f3ba01eedc2bdb7b75c",
+      "size": 524257
+    },
+    {
+      "id": "it.urial.chita.language.protobuf",
+      "version": "1.0.0",
+      "api": 1,
+      "languages": [
+        {
+          "name": "Protocol Buffers",
+          "extensions": [
+            "proto"
+          ],
+          "files": []
+        }
+      ],
+      "url": "https://github.com/decomponendiscifris/chita-extensions/releases/download/it.urial.chita.language.protobuf-1.0.0/it.urial.chita.language.protobuf-1.0.0.chitaext",
+      "sha256": "544cd37fad1650255a67816ff26a307df36acaf01d220e7447f8587570dfd21d",
+      "size": 442363
+    },
+    {
+      "id": "it.urial.chita.language.r",
+      "version": "1.0.0",
+      "api": 1,
+      "languages": [
+        {
+          "name": "R",
+          "extensions": [
+            "r"
+          ],
+          "files": [
+            ".Rprofile"
+          ]
+        }
+      ],
+      "url": "https://github.com/decomponendiscifris/chita-extensions/releases/download/it.urial.chita.language.r-1.0.0/it.urial.chita.language.r-1.0.0.chitaext",
+      "sha256": "ecf31ed6c9304fc5dfdd00198a3b2990db23d7da85f162a92a2a43353c187943",
+      "size": 478787
+    },
+    {
+      "id": "it.urial.chita.language.ruby",
+      "version": "1.0.0",
+      "api": 1,
+      "languages": [
+        {
+          "name": "Ruby",
+          "extensions": [
+            "rb",
+            "rake",
+            "gemspec",
+            "ru",
+            "podspec",
+            "rbi",
+            "jbuilder"
+          ],
+          "files": [
+            "Gemfile",
+            "Rakefile",
+            "Podfile",
+            "Fastfile",
+            "Brewfile",
+            "Appfile",
+            "Guardfile",
+            "Vagrantfile"
+          ]
+        }
+      ],
+      "url": "https://github.com/decomponendiscifris/chita-extensions/releases/download/it.urial.chita.language.ruby-1.0.0/it.urial.chita.language.ruby-1.0.0.chitaext",
+      "sha256": "3a83945ba3119c3b1f3192a13d25df9aea1ce067511b1dd19607ee63ae8cd590",
+      "size": 594296
+    },
+    {
+      "id": "it.urial.chita.language.scala",
+      "version": "1.0.0",
+      "api": 1,
+      "languages": [
+        {
+          "name": "Scala",
+          "extensions": [
+            "scala",
+            "sc",
+            "sbt"
+          ],
+          "files": []
+        }
+      ],
+      "url": "https://github.com/decomponendiscifris/chita-extensions/releases/download/it.urial.chita.language.scala-1.0.0/it.urial.chita.language.scala-1.0.0.chitaext",
+      "sha256": "389e97456f259d4bc71ab6c02235a442477562a258d2144dd40b7741fbc7584b",
+      "size": 954534
+    },
+    {
+      "id": "it.urial.chita.language.sql",
+      "version": "1.0.0",
+      "api": 1,
+      "languages": [
+        {
+          "name": "SQL",
+          "extensions": [
+            "sql"
+          ],
+          "files": []
+        }
+      ],
+      "url": "https://github.com/decomponendiscifris/chita-extensions/releases/download/it.urial.chita.language.sql-1.0.0/it.urial.chita.language.sql-1.0.0.chitaext",
+      "sha256": "0e7552a0ca71c7de6d803fbf984d9f70d6f52668116329aebb87277d84a5ba64",
+      "size": 1384004
+    },
+    {
+      "id": "it.urial.chita.language.zig",
+      "version": "1.0.0",
+      "api": 1,
+      "languages": [
+        {
+          "name": "Zig",
+          "extensions": [
+            "zig",
+            "zon"
+          ],
+          "files": []
+        }
+      ],
+      "url": "https://github.com/decomponendiscifris/chita-extensions/releases/download/it.urial.chita.language.zig-1.0.0/it.urial.chita.language.zig-1.0.0.chitaext",
+      "sha256": "4de98047e953683069564655959133865c3e1fc2a3c3599bc6ffc20566bdd8ff",
+      "size": 478219
+    }
+  ],
+  "signer": "2d216e5e51f98d22f18ae66e5c3f3610694de877f83e04663861831048a76343",
+  "signature": "ee7e69cc81e8bcc65e24950307d17de899324999c3143aee1e0e3ee09d00f07c14b75f92c5c4867c5db6c8be5b11db3427f80f417342c1b2e05f641dd983fa0a"
+}
