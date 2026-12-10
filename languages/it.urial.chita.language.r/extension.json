@@ -10,8 +10,7 @@
       {
         "name": "R",
         "extensions": [
-          "r",
-          "rprofile"
+          "r"
         ],
         "files": [
           ".Rprofile"
