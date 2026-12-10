@@ -48,6 +48,11 @@ licenses, ids, permissions and binaries are what the review holds you to.
   [crates.io](https://crates.io/crates/chita-ext-sdk) for extensions kept elsewhere).
   `sdk/assemblyscript/chita.ts`: the AssemblyScript SDK. Both come from Chita's repository,
   where they're developed.
+- `languages/<id>/`: language extensions, the colors of a language Chita doesn't carry
+  (Ruby, Kotlin, SQL…): a tree-sitter grammar and its highlight queries, on `sdk/highlight`
+  (`chita-highlight`, also from Chita's repository). The store doesn't list them: they go in
+  `languages.json` next to the catalog, and Chita downloads one the first time a file needs
+  it. Each module carries its grammar's licence (`LICENSES.txt`).
 - `scripts/`: what CI runs (`check.sh` on pull requests, `publish.sh` on merge) and
   `tool.sh`.
 - `.github/workflows/`: `check.yml` (pull requests: no secrets, fresh runners) and

@@ -19,7 +19,7 @@ jobs:
   check:
     name: Check the extensions changed
     runs-on: macos-15
-    timeout-minutes: 30
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -41,11 +41,14 @@ jobs:
         run: |
           set -euo pipefail
           if [ -n "${BASE:-}" ]; then
-            changed="$(git diff --name-only "$BASE...HEAD" -- extensions sdk | cut -d/ -f1-2 | sort -u | grep '^extensions/' || true)"
-            # A change to the SDK: every extension is checked.
-            if git diff --name-only "$BASE...HEAD" -- sdk | grep -q .; then changed="$(ls -d extensions/*/ | sed 's#/$##')"; fi
+            changed="$(git diff --name-only "$BASE...HEAD" -- extensions languages | cut -d/ -f1-2 | sort -u | grep -E '^(extensions|languages)/' || true)"
+            # A change to the SDK: every extension is checked (to the code colors SDK, every
+            # language extension).
+            if git diff --name-only "$BASE...HEAD" -- sdk/rust sdk/assemblyscript | grep -q .; then changed="$changed $(ls -d extensions/*/ languages/*/ | sed 's#/$##')"; fi
+            if git diff --name-only "$BASE...HEAD" -- sdk/highlight | grep -q .; then changed="$changed $(ls -d languages/*/ | sed 's#/$##')"; fi
+            changed="$(printf '%s\n' $changed | sort -u)"
           else
-            changed="$(ls -d extensions/*/ | sed 's#/$##')"
+            changed="$(ls -d extensions/*/ languages/*/ | sed 's#/$##')"
           fi
           [ -n "$changed" ] || { echo "no extension changed"; exit 0; }
           for dir in $changed; do

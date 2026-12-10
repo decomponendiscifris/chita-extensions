@@ -1,0 +1,20 @@
+{
+  "id": "it.urial.chita.language.csharp",
+  "name": "C#",
+  "version": "1.0.0",
+  "author": "Chita",
+  "description": "Colors for C# code in previews and diffs.",
+  "module": "chita_language_csharp.wasm",
+  "contributes": {
+    "languages": [
+      {
+        "name": "C#",
+        "extensions": [
+          "cs",
+          "csx"
+        ],
+        "files": []
+      }
+    ]
+  }
+}

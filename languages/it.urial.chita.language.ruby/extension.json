@@ -1,0 +1,34 @@
+{
+  "id": "it.urial.chita.language.ruby",
+  "name": "Ruby",
+  "version": "1.0.0",
+  "author": "Chita",
+  "description": "Colors for Ruby code in previews and diffs.",
+  "module": "chita_language_ruby.wasm",
+  "contributes": {
+    "languages": [
+      {
+        "name": "Ruby",
+        "extensions": [
+          "rb",
+          "rake",
+          "gemspec",
+          "ru",
+          "podspec",
+          "rbi",
+          "jbuilder"
+        ],
+        "files": [
+          "Gemfile",
+          "Rakefile",
+          "Podfile",
+          "Fastfile",
+          "Brewfile",
+          "Appfile",
+          "Guardfile",
+          "Vagrantfile"
+        ]
+      }
+    ]
+  }
+}

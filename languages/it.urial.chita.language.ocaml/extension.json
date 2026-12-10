@@ -1,0 +1,19 @@
+{
+  "id": "it.urial.chita.language.ocaml",
+  "name": "OCaml",
+  "version": "1.0.0",
+  "author": "Chita",
+  "description": "Colors for OCaml code in previews and diffs.",
+  "module": "chita_language_ocaml.wasm",
+  "contributes": {
+    "languages": [
+      {
+        "name": "OCaml",
+        "extensions": [
+          "ml"
+        ],
+        "files": []
+      }
+    ]
+  }
+}

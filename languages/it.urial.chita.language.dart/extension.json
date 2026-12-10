@@ -1,0 +1,19 @@
+{
+  "id": "it.urial.chita.language.dart",
+  "name": "Dart",
+  "version": "1.0.0",
+  "author": "Chita",
+  "description": "Colors for Dart code in previews and diffs.",
+  "module": "chita_language_dart.wasm",
+  "contributes": {
+    "languages": [
+      {
+        "name": "Dart",
+        "extensions": [
+          "dart"
+        ],
+        "files": []
+      }
+    ]
+  }
+}

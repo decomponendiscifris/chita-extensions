@@ -1,9 +1,9 @@
-# The extensions written in Rust, and the SDK they're written with, as one workspace: one
-# lockfile for the reviewer to read, one build for CI. `chita ext build` builds a member with
-# the release profile below (small modules).
+# The extensions written in Rust, the language extensions, and the SDKs they're written
+# with, as one workspace: one lockfile for the reviewer to read, one build for CI. `chita ext
+# build` builds a member with the release profile below (small modules).
 [workspace]
 resolver = "3"
-members = ["sdk/rust", "extensions/*"]
+members = ["sdk/rust", "sdk/highlight", "extensions/*", "languages/*"]
 
 [workspace.package]
 version = "0.1.0"

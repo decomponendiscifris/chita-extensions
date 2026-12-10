@@ -1,0 +1,20 @@
+{
+  "id": "it.urial.chita.language.zig",
+  "name": "Zig",
+  "version": "1.0.0",
+  "author": "Chita",
+  "description": "Colors for Zig code in previews and diffs.",
+  "module": "chita_language_zig.wasm",
+  "contributes": {
+    "languages": [
+      {
+        "name": "Zig",
+        "extensions": [
+          "zig",
+          "zon"
+        ],
+        "files": []
+      }
+    ]
+  }
+}

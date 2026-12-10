@@ -1,0 +1,22 @@
+{
+  "id": "it.urial.chita.language.r",
+  "name": "R",
+  "version": "1.0.0",
+  "author": "Chita",
+  "description": "Colors for R code in previews and diffs.",
+  "module": "chita_language_r.wasm",
+  "contributes": {
+    "languages": [
+      {
+        "name": "R",
+        "extensions": [
+          "r",
+          "rprofile"
+        ],
+        "files": [
+          ".Rprofile"
+        ]
+      }
+    ]
+  }
+}

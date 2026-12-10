@@ -9,7 +9,9 @@
 //! [`PanelArgument`] → [`Panel`]), a context it owns (`context`, [`ContextArgument`] →
 //! [`Context`]: the header's line and actions for a kind of folder, a git repository) and a
 //! screen of it (`screen`, [`ScreenArgument`] → [`Screen`]: sections of rows with actions,
-//! drawn by Chita in place of the file list). The [`extension!`] macro writes those entry
+//! drawn by Chita in place of the file list). A language extension colors code instead
+//! (`highlight`, [`HighlightArgument`] → runs); Chita installs those on its own and doesn't
+//! list them in the store. The [`extension!`] macro writes those entry
 //! points and the memory function the host needs, from plain Rust functions.
 //!
 //! Natively (tests), nothing is imported: [`testing::answer_with`] installs what answers the
@@ -382,6 +384,18 @@ impl Action {
         self.confirm = confirm.into();
         self
     }
+}
+
+/// What `highlight` gets, in a language extension (one whose manifest contributes
+/// `languages`): a file's name and text, or part of it (`fragment`: a side of a diff's
+/// hunk, which may start anywhere). It gives back the text's colored runs, as
+/// `chita-highlight` encodes them, or nothing to leave the text plain.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct HighlightArgument {
+    pub name: String,
+    pub text: String,
+    #[serde(default)]
+    pub fragment: bool,
 }
 
 /// What `screen` gets: which screen, where the user is, what's selected in the list.
@@ -987,6 +1001,22 @@ macro_rules! extension {
             let argument: $crate::ContextArgument = $crate::argument(json);
             let context: $crate::Context = $f(argument);
             $crate::result_json(&context);
+        }
+    };
+    (@one highlight $f:path) => {
+        // The ABI: the host passes what it wrote through `alloc`. The runs go back as they
+        // are (already JSON), not as a JSON string.
+        #[allow(clippy::not_unsafe_ptr_arg_deref)]
+        #[unsafe(no_mangle)]
+        pub extern "C" fn highlight(ptr: *const u8, len: usize) {
+            $crate::memory::install_panic_hook();
+            // SAFETY: the host wrote `len` bytes at `ptr`, which came from `alloc`.
+            let json = unsafe { $crate::memory::argument(ptr, len) };
+            let argument: $crate::HighlightArgument = $crate::argument(json);
+            let runs: Option<String> = $f(argument);
+            if let Some(runs) = runs {
+                $crate::result(&runs);
+            }
         }
     };
     (@one screen $f:path) => {

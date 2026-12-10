@@ -2,5 +2,6 @@
 # and the published package come out the same.
 [toolchain]
 channel = "1.99.1"
-components = ["clippy", "rustfmt"]
+# llvm-tools: its llvm-ar archives the language extensions' grammars (C) for wasm32.
+components = ["clippy", "rustfmt", "llvm-tools"]
 targets = ["wasm32-unknown-unknown"]
