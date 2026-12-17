@@ -20,6 +20,11 @@
 
 use serde::{Deserialize, Serialize};
 
+/// The README's example builds.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct Readme;
+
 /// The requests and answers between an extension and Chita (JSON, externally tagged).
 pub mod protocol {
     use serde::{Deserialize, Serialize};

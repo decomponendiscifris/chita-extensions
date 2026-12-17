@@ -1,7 +1,8 @@
 [package]
 name = "chita-ext-sdk"
 description = "What a Chita extension is written with: the requests it can make, what it gets back, and the entry points Chita calls"
-version.workspace = true
+# Its own, as it is on crates.io: 0.2 is what Chita 0.2.0 offers (extension API 2).
+version = "0.2.0"
 edition.workspace = true
 rust-version.workspace = true
 # Public, unlike the rest of the workspace: extension authors get it from crates.io.
