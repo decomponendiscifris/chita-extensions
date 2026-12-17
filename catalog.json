@@ -1,33 +1,40 @@
 {
-  "issued": "2026-11-16T12:50:34Z",
+  "issued": "2026-12-17T20:26:27Z",
   "extensions": [
     {
       "id": "it.urial.chita.git",
       "name": "Git",
-      "version": "0.9.1",
+      "version": "0.13.0",
       "author": "Chita",
-      "description": "A repository as a place in Chita: a header with the branch and what changed, Changes with staging, conflicts and stashes, Branches and tags with checkout, merge, rebase and delete, History with the commit graph, Worktrees and submodules, Flow with feature, release and hotfix branches and the commit convention, the diff of what you select in the Inspector, a Git column, and commands to commit, fetch, pull, push, clone and keep .gitignore. Runs the git on this Mac in the folder you're viewing, with the repository's own remotes.",
+      "description": "A repository as a place in Chita: a header with the branch and what changed, and a branch menu with git flow’s steps; Changes with staging line by line, conflicts resolved place by place, and stashes; History with the commit graph, search and undo; branches, tags, servers, worktrees, submodules and Git LFS; a Git column and who changed each line. Pull requests and issues on GitHub, GitLab, Gitea, Forgejo and Codeberg, pull requests on Bitbucket, and the same on the GitHub Enterprise Server, GitLab Self-Managed, Gitea and Forgejo servers you add; GitHub releases, your inbox of reviews and notifications, forks, and publishing a repository on GitHub. Runs the git on this Mac in the folder you’re viewing.",
       "descriptions": {
-        "de": "Ein Repository als Ort in Chita: eine Kopfzeile mit dem Branch und den Änderungen, Changes mit Staging, Konflikten und Stashes, Branches und Tags mit Checkout, Merge, Rebase und Löschen, History mit dem Commit-Graphen, Worktrees und Submodule, Flow mit Feature-, Release- und Hotfix-Branches und der Commit-Konvention, der Diff dessen, was du im Info-Bereich auswählst, eine Git-Spalte und Befehle für Commit, Fetch, Pull, Push, Clone und .gitignore. Verwendet das git dieses Mac im angezeigten Ordner, mit den Remotes des Repositorys.",
-        "es": "Un repositorio como un lugar en Chita: una cabecera con la rama y lo que ha cambiado, Changes con staging, conflictos y stashes, Branches y etiquetas con checkout, merge, rebase y eliminación, History con el gráfico de commits, Worktrees y submódulos, Flow con ramas feature, release y hotfix y la convención de commits, el diff de lo que seleccionas en el inspector, una columna Git y comandos para commit, fetch, pull, push, clone y .gitignore. Usa el git de este Mac en la carpeta que estás viendo, con los remotos del propio repositorio.",
-        "fr": "Un dépôt comme un lieu dans Chita : un en-tête avec la branche et ce qui a changé, Changes avec le staging, les conflits et les stashs, Branches et tags avec checkout, merge, rebase et suppression, History avec le graphe des commits, Worktrees et sous-modules, Flow avec les branches feature, release et hotfix et la convention de commit, le diff de ce que vous sélectionnez dans l’inspecteur, une colonne Git et des commandes pour commit, fetch, pull, push, clone et .gitignore. Utilise le git de ce Mac dans le dossier affiché, avec les dépôts distants du dépôt.",
-        "it": "Un repository come luogo in Chita: un’intestazione con il branch e cosa è cambiato, Changes con staging, conflitti e stash, Branches e tag con checkout, merge, rebase ed eliminazione, History con il grafico dei commit, Worktrees e submodule, Flow con i branch feature, release e hotfix e la convenzione dei commit, il diff di ciò che selezioni nell’inspector, una colonna Git e i comandi per commit, fetch, pull, push, clone e .gitignore. Usa il git di questo Mac nella cartella che stai guardando, con i remote del repository.",
-        "ja": "リポジトリをChitaの中の場所として扱います: ブランチと変更内容を示すヘッダ、ステージング・コンフリクト・スタッシュを扱うChanges、チェックアウト・マージ・リベース・削除ができるBranchesとタグ、コミットグラフ付きのHistory、WorktreesとSubmodules、feature・release・hotfixブランチとコミット規約を扱うFlow、インスペクタで選択したものの差分、Gitカラム、そしてcommit・fetch・pull・push・cloneと.gitignoreのためのコマンド。表示中のフォルダで、このMacのgitをリポジトリ自身のリモートとともに実行します。",
-        "pt-BR": "Um repositório como um lugar no Chita: um cabeçalho com o branch e o que mudou, Changes com staging, conflitos e stashes, Branches e tags com checkout, merge, rebase e exclusão, History com o grafo de commits, Worktrees e submódulos, Flow com branches feature, release e hotfix e a convenção de commits, o diff do que você seleciona no Inspetor, uma coluna Git e comandos para commit, fetch, pull, push, clone e .gitignore. Usa o git deste Mac na pasta que você está vendo, com os remotos do próprio repositório.",
-        "zh-Hans": "在Chita中把仓库当作一个位置：显示分支和更改内容的标题栏，含暂存、冲突和储藏的Changes，可检出、合并、变基和删除的Branches与标签，带提交图的History，Worktrees和子模块，含feature、release、hotfix分支和提交约定的Flow，检查器中所选内容的差异，Git分栏，以及用于commit、fetch、pull、push、clone和.gitignore的命令。在你正在查看的文件夹中，使用这台Mac上的git和仓库自己的远程仓库运行。"
+        "de": "Ein Repository als Ort in Chita: eine Kopfzeile mit dem Branch und den Änderungen und ein Branch-Menü mit den Schritten von git flow; Änderungen mit zeilenweisem Staging, Konflikten, die du Stelle für Stelle löst, und Stashes; Verlauf mit Commit-Graph, Suche und Widerrufen; Branches, Tags, Server, Worktrees, Submodule und Git LFS; eine Git-Spalte und wer jede Zeile geändert hat. Pull Requests und Issues auf GitHub, GitLab, Gitea, Forgejo und Codeberg, Pull Requests auf Bitbucket, und dasselbe auf den Servern mit GitHub Enterprise Server, GitLab Self-Managed, Gitea und Forgejo, die du hinzufügst; GitHub-Releases, dein Eingang mit Reviews und Mitteilungen, Forks und das Veröffentlichen eines Repositorys auf GitHub. Verwendet das git dieses Mac im angezeigten Ordner.",
+        "es": "Un repositorio como un lugar en Chita: una cabecera con la rama y lo que ha cambiado, y un menú de la rama con los pasos de git flow; Cambios, para preparar línea a línea, resolver los conflictos punto por punto y usar stashes; Historial con el gráfico de commits, búsqueda y deshacer; ramas, tags, servidores, worktrees, submódulos y Git LFS; una columna Git y quién cambió cada línea. Pull requests e issues en GitHub, GitLab, Gitea, Forgejo y Codeberg, pull requests en Bitbucket, y lo mismo en los servidores GitHub Enterprise Server, GitLab Self-Managed, Gitea y Forgejo que añadas; releases de GitHub, tu bandeja de entrada con revisiones y notificaciones, forks y la publicación de un repositorio en GitHub. Usa el git de este Mac en la carpeta que estás viendo.",
+        "fr": "Un dépôt comme un lieu dans Chita : un en-tête avec la branche et ce qui a changé, et un menu de branche avec les étapes de git flow ; Modifications avec l’indexation ligne par ligne, les conflits résolus endroit par endroit et les remises ; Historique avec le graphe des commits, la recherche et le retour en arrière ; branches, tags, serveurs, worktrees, sous-modules et Git LFS ; une colonne Git et qui a modifié chaque ligne. Pull requests et issues sur GitHub, GitLab, Gitea, Forgejo et Codeberg, pull requests sur Bitbucket, et de même sur les serveurs GitHub Enterprise Server, GitLab Self-Managed, Gitea et Forgejo que vous ajoutez ; releases GitHub, votre boîte de réception de revues et de notifications, forks, et publication d’un dépôt sur GitHub. Utilise le git de ce Mac dans le dossier affiché.",
+        "it": "Un repository come un luogo in Chita: un’intestazione con il branch e ciò che è cambiato, e un menu del branch con i passaggi di git flow; Modifiche con lo staging riga per riga, i conflitti risolti punto per punto e gli stash; Cronologia con il grafico dei commit, la ricerca e l’annullamento; branch, tag, server, worktree, submodule e Git LFS; una colonna Git e chi ha cambiato ogni riga. Pull request e issue su GitHub, GitLab, Gitea, Forgejo e Codeberg, pull request su Bitbucket, e lo stesso sui server GitHub Enterprise Server, GitLab Self-Managed, Gitea e Forgejo che aggiungi; le release di GitHub, le review e le notifiche in arrivo, i fork e la pubblicazione di un repository su GitHub. Esegue il git di questo Mac nella cartella che stai guardando.",
+        "ja": "リポジトリをChitaの中の1つの場所として扱います。ブランチと変更内容を示すヘッダと、git flowの手順を含むブランチメニュー。行単位のステージング、箇所ごとの競合の解決、スタッシュを備えた「変更」。コミットグラフ、検索、元に戻す操作を備えた「履歴」。ブランチ、タグ、サーバ、ワークツリー、サブモジュール、Git LFS。Git列と各行の変更者。GitHub、GitLab、Gitea、Forgejo、CodebergのプルリクエストとIssue、Bitbucketのプルリクエスト。追加したGitHub Enterprise Server、GitLab Self-Managed、Gitea、Forgejoのサーバでも同じように使えます。GitHubのリリース、レビューと通知の受信トレイ、フォーク、GitHubでのリポジトリの公開。表示中のフォルダで、このMacのgitを実行します。",
+        "pt-BR": "Um repositório como um lugar no Chita: um cabeçalho com o branch e o que mudou, e um menu do branch com os passos do git flow; Alterações, com preparação linha por linha, conflitos resolvidos trecho por trecho e stashes; Histórico, com o gráfico de commits, busca e desfazer; branches, tags, servidores, worktrees, submódulos e Git LFS; uma coluna Git e quem alterou cada linha. Pull requests e issues no GitHub, GitLab, Gitea, Forgejo e Codeberg, pull requests no Bitbucket, e o mesmo nos servidores GitHub Enterprise Server, GitLab Self-Managed, Gitea e Forgejo que você adicionar; releases do GitHub, sua caixa de entrada de revisões e notificações, forks e a publicação de um repositório no GitHub. Usa o git deste Mac na pasta que você está vendo.",
+        "zh-Hans": "在 Chita 中像浏览位置一样使用仓库：标题栏显示分支和更改，分支菜单包含 git flow 的各个步骤；“更改”可逐行暂存、逐处解决冲突并使用储藏；“历史记录”提供提交图、搜索和撤销；还有分支、标签、服务器、工作树、子模块和 Git LFS，以及 Git 列和每行的更改者。支持 GitHub、GitLab、Gitea、Forgejo 和 Codeberg 的拉取请求与议题、Bitbucket 的拉取请求，你添加的 GitHub Enterprise Server、GitLab Self-Managed、Gitea 和 Forgejo 服务器也同样支持；还包括 GitHub 发行版、汇集审阅和通知的收件箱、派生，以及将仓库发布到 GitHub。在你查看的文件夹中运行这台 Mac 上的 git。"
       },
       "categories": [
         "Developer Tools"
       ],
-      "risk": "high",
+      "risk": "dangerous",
       "permissions": [
         "folder:write",
-        "tool:git"
+        "tool:git",
+        "network:api.github.com",
+        "network:gitlab.com",
+        "network:api.bitbucket.org",
+        "network:codeberg.org",
+        "accounts",
+        "servers",
+        "account_wide"
       ],
-      "api": 1,
-      "url": "https://github.com/decomponendiscifris/chita-extensions/releases/download/it.urial.chita.git-0.9.1/it.urial.chita.git-0.9.1.chitaext",
-      "sha256": "35237daaf7f9c93328098de75a1aaecaa5b5bb3f55537058326b0beda4d4a26f",
-      "size": 121512,
+      "api": 2,
+      "url": "https://github.com/decomponendiscifris/chita-extensions/releases/download/it.urial.chita.git-0.13.0/it.urial.chita.git-0.13.0.chitaext",
+      "sha256": "3c6030336a4c1e0bc3b230cca954fcfc505ad6198d94dbfb4fd45a3af797dd16",
+      "size": 1099421,
       "published": "2026-11-05T20:09:59Z",
       "repository": "https://github.com/decomponendiscifris/chita-extensions/tree/main/extensions/it.urial.chita.git",
       "commands": [
@@ -68,6 +75,30 @@
           "when": "selection"
         },
         {
+          "id": "lfs-pull-selected",
+          "title": "Download Large Files",
+          "description": "Downloads the selected files Git LFS keeps on the server.",
+          "when": "selection"
+        },
+        {
+          "id": "lfs-lock",
+          "title": "Lock on the Server",
+          "description": "Locks the selected files Git LFS keeps, so only you push changes to them.",
+          "when": "selection"
+        },
+        {
+          "id": "lfs-unlock",
+          "title": "Unlock on the Server",
+          "description": "Unlocks the selected files you locked, so anyone may push changes to them.",
+          "when": "selection"
+        },
+        {
+          "id": "lfs-track",
+          "title": "Keep This Kind with Git LFS",
+          "description": "Has Git LFS keep the selected items’ kind of file on the server, outside the repository’s history.",
+          "when": "selection"
+        },
+        {
           "id": "edit-ignore",
           "title": "Edit .gitignore…",
           "description": "Opens the folder’s .gitignore to edit, with templates to insert.",
@@ -76,7 +107,13 @@
         {
           "id": "file-history",
           "title": "History of This File",
-          "description": "The commits that touched the selected file, renames followed.",
+          "description": "Shows the versions of the selected file, renames followed: open, restore or save a copy of any of them.",
+          "when": "file"
+        },
+        {
+          "id": "blame",
+          "title": "Who Changed Each Line",
+          "description": "Shows who last changed each line of the selected file, and in which commit.",
           "when": "file"
         },
         {
@@ -129,7 +166,8 @@
         }
       ],
       "columns": [
-        "Git"
+        "Git",
+        "Last Commit"
       ],
       "panels": [
         "Git"
@@ -138,7 +176,7 @@
       "screenshots": [],
       "readme": "https://decomponendiscifris.github.io/chita-extensions/it.urial.chita.git/README.md",
       "changelog": "https://decomponendiscifris.github.io/chita-extensions/it.urial.chita.git/CHANGELOG.md",
-      "updated": "2026-11-07T21:23:54Z",
+      "updated": "2026-12-17T20:26:27Z",
       "contributors": [
         "decomponendiscifris"
       ],
@@ -146,5 +184,5 @@
     }
   ],
   "signer": "2d216e5e51f98d22f18ae66e5c3f3610694de877f83e04663861831048a76343",
-  "signature": "e7c27ffb98be31a4a94701065605f6e0108900e52b86628369a633e184a4702f72611c14946f7ff6a54445db4583e599e01edec04eb7c49f3de9dfe75d17a106"
+  "signature": "8a499d8ca6dbcd32f6a0a83994e99bb874dfa3b14747d9dece92bed8aed4da4b171d4241756fee70542f76793001effae42b466aad082ecc698450a98691a10f"
 }
