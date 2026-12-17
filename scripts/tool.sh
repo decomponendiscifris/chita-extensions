@@ -7,8 +7,8 @@
 #   . <(scripts/tool.sh --env)   print `CHITA=.../.tool/chita`
 set -euo pipefail
 
-version="0.1.4"
-sha256="0a22babd13b6d02430784fc6b92b2b1279b35e90c276e768e4c67f662aa277c1"
+version="0.1.5"
+sha256="b3f2603d1ad48266109dcf518998e4a86c81500a5707ff60c62a0b24c98e6241"
 root="$(cd "$(dirname "$0")/.." && pwd)"
 tool="$root/.tool/chita"
 url="https://github.com/decomponendiscifris/chita-extensions/releases/download/tools-$version/chita"

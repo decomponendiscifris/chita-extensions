@@ -30,3 +30,13 @@ pub const TEMPLATES: &[(&str, &str)] = &[
     ),
     ("Editors", "# Editors\n.vscode/\n.idea/\n*.swp\n*~\n"),
 ];
+
+/// A template's title in the user's language (most are names, kept as they are).
+pub fn title(title: &str) -> String {
+    match title {
+        "Swift package" => chita_ext_sdk::tr("Swift package"),
+        "Java and Kotlin" => chita_ext_sdk::tr("Java and Kotlin"),
+        "Editors" => chita_ext_sdk::tr("Editors"),
+        name => name.to_owned(),
+    }
+}

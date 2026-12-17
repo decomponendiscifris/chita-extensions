@@ -15,9 +15,9 @@ ones a script can.
    own (`com.example.notes`, checked by the reviewer), or `io.github.<your user>.<name>`,
    which CI checks against the pull request's author. Once published, an id belongs to its
    folder's owners (`.github/CODEOWNERS`).
-3. **No network permission, for now.** Chita doesn't broker the network for extensions
-   yet, so a manifest with `network` is refused by CI. When it does, a network permission
-   will need a README saying what is sent, where, and why.
+3. **Every server by name.** `network` lists the hosts an extension connects to, and Chita
+   asks the user before it goes to each. The README names every one and says what is sent
+   there and why; CI refuses a host it doesn't name.
 4. **Readable source only.** No prebuilt modules, no vendored binaries, no blobs in source
    files. Dependencies come from crates.io or npm by name and version, with the lockfile
    committed. The only build that's ever signed is CI's, from the merged source.

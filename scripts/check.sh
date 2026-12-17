@@ -7,10 +7,10 @@
 #
 # Environment: PR_AUTHOR (CI: the pull request's author, for io.github ids).
 #
-# Read the manifest as Chita does; refuse `network` (not brokered yet); check the id's
-# claim; the version must have moved from BASE; build; the module at most 8 MB (16 MB for a
-# language extension: a grammar's tables are large); the Rust tests. Everything goes to the
-# job summary when there is one.
+# Read the manifest as Chita does; check the id's claim; the README must name every host the
+# extension connects to; the version must have moved from BASE; build; the module at most
+# 8 MB (16 MB for a language extension: a grammar's tables are large); the Rust tests.
+# Everything goes to the job summary when there is one.
 set -euo pipefail
 
 if ! command -v cargo >/dev/null && [ -f "$HOME/.cargo/env" ]; then
@@ -59,15 +59,30 @@ case "$id" in
     say "- id: $id. Reviewer: the author must own the domain.";;
 esac
 
-# Not brokered yet: refused outright.
-network="$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1])).get("permissions",{}).get("network",[])))' "$manifest")"
-[ "$network" = "0" ] || fail "network permissions aren't accepted yet (Chita doesn't broker the network for extensions)"
+# Where it connects: Chita asks the user before each site, and the README says what for. A
+# host may go by its site's name there (api.github.com: GitHub).
+hosts="$(python3 - "$manifest" "$dir/README.md" <<'PY'
+import json, os, sys
+hosts = json.load(open(sys.argv[1])).get("permissions", {}).get("network", [])
+readme = open(sys.argv[2], encoding="utf-8").read().lower() if os.path.exists(sys.argv[2]) else ""
+def named(host):
+    labels = host.lower().lstrip("*.").split(".")
+    return host.lower() in readme or (len(labels) > 1 and labels[-2] in readme)
+missing = [h for h in hosts if not named(h)]
+print("missing " + ", ".join(missing) if missing else ", ".join(hosts))
+PY
+)"
+case "$hosts" in
+  "missing "*) fail "README.md doesn't say what it connects to ${hosts#missing } for";;
+  "") ;;
+  *) say "- NETWORK: connects to $hosts. Reviewer: the README must say what is sent there, and why.";;
+esac
 
-# The version moved (when anything users get changed: not for the README or the changelog
-# alone), and a changelog mentions it.
+# The version moved (when anything users get changed: not for the README, the changelog
+# or the known limits alone), and a changelog mentions it.
 if [ -n "$base" ] && git -C "$root" cat-file -e "$base:$manifest" 2>/dev/null; then
   old="$(git -C "$root" show "$base:$manifest" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("version",""))')"
-  shipped="$(git -C "$root" diff --name-only "$base" -- "$dir" | grep -v -E '/(README\.md|CHANGELOG\.md)$' || true)"
+  shipped="$(git -C "$root" diff --name-only "$base" -- "$dir" | grep -v -E '/(README\.md|CHANGELOG\.md|KNOWN-LIMITS\.md)$' || true)"
   if [ "$old" = "$version" ] && [ -n "$shipped" ]; then
     fail "the version is still $version: bump it for every change users get"
   fi
