@@ -1,6 +1,8 @@
 //! `git status --porcelain=v2 -z --branch` read into what the column and the panel show.
 //! Pure: no git here.
 
+use chita_ext_sdk::{tr, tr_in, tr_with};
+
 /// A repository's state as `git status` reports it.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Status {
@@ -15,8 +17,13 @@ pub struct Branch {
     pub upstream: Option<String>,
     pub ahead: u32,
     pub behind: u32,
+    /// The upstream is set but its branch is gone (deleted on the server, then pruned):
+    /// git gives no ahead and behind then.
+    pub gone: bool,
     /// No commits yet.
     pub initial: bool,
+    /// The commit checked out ("" before the first).
+    pub oid: String,
 }
 
 /// One changed, untracked, ignored or conflicted path, relative to the repository's root
@@ -49,6 +56,7 @@ impl Status {
         let mut status = Status::default();
         let mut branch = Branch::default();
         let mut has_branch = false;
+        let mut counted = false;
         while let Some(record) = fields.next() {
             let mut parts = record.splitn(2, ' ');
             let tag = parts.next().unwrap_or_default();
@@ -58,10 +66,16 @@ impl Status {
                     has_branch = true;
                     let (key, value) = rest.split_once(' ').unwrap_or((rest, ""));
                     match key {
-                        "branch.oid" => branch.initial = value == "(initial)",
+                        "branch.oid" => {
+                            branch.initial = value == "(initial)";
+                            if !branch.initial {
+                                branch.oid = value.to_owned();
+                            }
+                        }
                         "branch.head" => branch.head = value.to_owned(),
                         "branch.upstream" => branch.upstream = Some(value.to_owned()),
                         "branch.ab" => {
+                            counted = true;
                             for part in value.split(' ') {
                                 if let Some(n) = part.strip_prefix('+') {
                                     branch.ahead = n.parse().unwrap_or(0);
@@ -116,6 +130,7 @@ impl Status {
             }
         }
         if has_branch {
+            branch.gone = branch.upstream.is_some() && !counted;
             status.branch = Some(branch);
         }
         status
@@ -125,48 +140,98 @@ impl Status {
     /// repository's root, `""` at it): the item's own state, or for a folder how much changed
     /// inside it; empty for what's unchanged or outside the folder.
     pub fn column(&self, folder: &str, prefix: &str, paths: &[String]) -> Vec<String> {
+        self.column_states(folder, prefix, paths)
+            .into_iter()
+            .map(|(text, _)| text)
+            .collect()
+    }
+
+    /// [`Status::column`]'s texts, each with the mark that goes before it. Looked up in
+    /// tables made once, so a big folder with many changes costs no more than the two lists.
+    pub fn column_states(
+        &self,
+        folder: &str,
+        prefix: &str,
+        paths: &[String],
+    ) -> Vec<(String, Mark)> {
+        use crate::nfc::nfc;
+        use std::borrow::Cow;
+        use std::collections::HashMap;
         let folder = folder.trim_end_matches('/');
+        // Names composed on both sides (NFC): git reports them so on a Mac, and the file
+        // system may keep one decomposed. Only names that aren't ASCII cost a copy.
+        let mut own: HashMap<Cow<'_, str>, &Change> = HashMap::with_capacity(self.changes.len());
+        // Changes inside each folder (by its path with a trailing `/`), ignored ones apart.
+        let mut inside: HashMap<Cow<'_, str>, usize> = HashMap::new();
+        for change in &self.changes {
+            let composed = nfc(&change.path);
+            if change.kind != Kind::Ignored {
+                let path = composed.trim_end_matches('/');
+                for (i, _) in path.match_indices('/') {
+                    let folder = match &composed {
+                        Cow::Borrowed(p) => Cow::Borrowed(&p[..=i]),
+                        Cow::Owned(p) => Cow::Owned(p[..=i].to_owned()),
+                    };
+                    *inside.entry(folder).or_default() += 1;
+                }
+            }
+            own.entry(composed).or_insert(change);
+        }
+        // The viewed folder inside an untracked or ignored one: so is everything in it.
+        let whole = self
+            .changes
+            .iter()
+            .find(|c| {
+                matches!(c.kind, Kind::Untracked | Kind::Ignored)
+                    && c.path.ends_with('/')
+                    && prefix.starts_with(c.path.as_str())
+            })
+            .map(|c| (c.text(), c.mark()));
         paths
             .iter()
             .map(|path| {
                 let Some(name) = path.strip_prefix(folder).and_then(|r| r.strip_prefix('/')) else {
-                    return String::new();
+                    return (String::new(), Mark::None);
                 };
-                let relative = format!("{prefix}{name}");
-                if let Some(change) = self.changes.iter().find(|c| c.path == relative) {
-                    return change.text();
+                if let Some(whole) = &whole {
+                    return whole.clone();
                 }
-                let inside = format!("{relative}/");
-                if self
-                    .changes
-                    .iter()
-                    .any(|c| c.path == inside && c.kind == Kind::Untracked)
+                let relative = nfc(&format!("{prefix}{name}")).into_owned();
+                if let Some(change) = own.get(relative.as_str()) {
+                    return (change.text(), change.mark());
+                }
+                let as_folder = format!("{relative}/");
+                if let Some(change) = own
+                    .get(as_folder.as_str())
+                    .filter(|c| matches!(c.kind, Kind::Untracked | Kind::Ignored))
                 {
-                    return "Untracked".into();
+                    return (change.text(), change.mark());
                 }
-                if self
-                    .changes
-                    .iter()
-                    .any(|c| c.path == inside && c.kind == Kind::Ignored)
-                {
-                    return "Ignored".into();
-                }
-                let count = self
-                    .changes
-                    .iter()
-                    .filter(|c| c.path.starts_with(&inside) && c.kind != Kind::Ignored)
-                    .count();
-                match count {
-                    0 => String::new(),
-                    1 => "1 change".into(),
-                    n => format!("{n} changes"),
+                match inside.get(as_folder.as_str()).copied().unwrap_or(0) {
+                    0 => (String::new(), Mark::None),
+                    1 => (tr("1 change"), Mark::Inside),
+                    n => (
+                        tr_with("{count} changes", &[("count", &n.to_string())]),
+                        Mark::Inside,
+                    ),
                 }
             })
             .collect()
     }
 
-    /// Staged, not staged, untracked and conflicted, in words ("2 staged, 1 modified").
+    /// Staged, not staged, untracked and conflicted, in words ("2 staged, 1 modified"), or
+    /// "None".
     pub fn summary(&self) -> String {
+        let parts = self.summary_parts();
+        if parts.is_empty() {
+            tr_in("changes", "None")
+        } else {
+            crate::said::listed(&parts)
+        }
+    }
+
+    /// [`Status::summary`]'s parts; none when nothing but ignored items is listed.
+    pub fn summary_parts(&self) -> Vec<String> {
         let (mut staged, mut unstaged, mut untracked, mut conflicts) = (0, 0, 0, 0);
         for change in &self.changes {
             match &change.kind {
@@ -187,22 +252,34 @@ impl Status {
         }
         let mut parts = Vec::new();
         if conflicts > 0 {
-            parts.push(format!("{conflicts} in conflict"));
+            parts.push(if conflicts == 1 {
+                tr("1 in conflict")
+            } else {
+                tr_with("{count} in conflict", &[("count", &conflicts.to_string())])
+            });
         }
         if staged > 0 {
-            parts.push(format!("{staged} staged"));
+            parts.push(if staged == 1 {
+                tr("1 staged")
+            } else {
+                tr_with("{count} staged", &[("count", &staged.to_string())])
+            });
         }
         if unstaged > 0 {
-            parts.push(format!("{unstaged} modified"));
+            parts.push(if unstaged == 1 {
+                tr("1 modified")
+            } else {
+                tr_with("{count} modified", &[("count", &unstaged.to_string())])
+            });
         }
         if untracked > 0 {
-            parts.push(format!("{untracked} untracked"));
+            parts.push(if untracked == 1 {
+                tr("1 untracked")
+            } else {
+                tr_with("{count} untracked", &[("count", &untracked.to_string())])
+            });
         }
-        if parts.is_empty() {
-            "None".into()
-        } else {
-            parts.join(", ")
-        }
+        parts
     }
 }
 
@@ -210,49 +287,109 @@ impl Change {
     /// "Modified", "Added (staged)", "Modified, partly staged", "Untracked"…
     pub fn text(&self) -> String {
         match &self.kind {
-            Kind::Untracked => "Untracked".into(),
-            Kind::Ignored => "Ignored".into(),
-            Kind::Unmerged => "Conflict".into(),
+            Kind::Untracked => tr("Untracked"),
+            Kind::Ignored => tr("Ignored"),
+            Kind::Unmerged => tr("Conflict"),
             Kind::Tracked {
                 index, worktree, ..
             } => match (*index != '.', *worktree != '.') {
                 (false, false) => String::new(),
-                (true, false) => format!("{} (staged)", word(*index)),
-                (false, true) => word(*worktree).to_owned(),
-                (true, true) => format!("{}, partly staged", word(*worktree)),
+                (true, false) => tr_with("{change} (staged)", &[("change", &word(*index))]),
+                (false, true) => word(*worktree),
+                (true, true) => tr_with("{change}, partly staged", &[("change", &word(*worktree))]),
             },
         }
     }
-}
 
-impl Change {
-    /// What's staged of it ("Added"), when something is.
-    pub fn staged_word(&self) -> Option<&'static str> {
+    /// The mark that goes before [`Change::text`].
+    pub fn mark(&self) -> Mark {
         match &self.kind {
-            Kind::Tracked { index, .. } if *index != '.' => Some(word(*index)),
+            Kind::Untracked => Mark::Untracked,
+            Kind::Ignored => Mark::Ignored,
+            Kind::Unmerged => Mark::Conflict,
+            Kind::Tracked {
+                index, worktree, ..
+            } => match (*index != '.', *worktree != '.') {
+                (false, false) => Mark::None,
+                (true, false) => Mark::of(*index),
+                (_, true) => Mark::of(*worktree),
+            },
+        }
+    }
+
+    /// What's staged of it (`A` for added), when something is.
+    pub fn staged_code(&self) -> Option<char> {
+        match &self.kind {
+            Kind::Tracked { index, .. } if *index != '.' => Some(*index),
             _ => None,
         }
     }
 
-    /// What's changed and not staged ("Modified"), when something is.
-    pub fn unstaged_word(&self) -> Option<&'static str> {
+    /// What's changed and not staged (`M` for modified), when something is.
+    pub fn unstaged_code(&self) -> Option<char> {
         match &self.kind {
-            Kind::Tracked { worktree, .. } if *worktree != '.' => Some(word(*worktree)),
+            Kind::Tracked { worktree, .. } if *worktree != '.' => Some(*worktree),
             _ => None,
         }
     }
 }
 
-fn word(code: char) -> &'static str {
+/// A change's code in words: "Modified", "Added"…
+pub fn word(code: char) -> String {
     match code {
-        'M' => "Modified",
-        'A' => "Added",
-        'D' => "Deleted",
-        'R' => "Renamed",
-        'C' => "Copied",
-        'T' => "Type changed",
-        'U' => "Conflict",
-        _ => "Changed",
+        'M' => tr("Modified"),
+        'A' => tr("Added"),
+        'D' => tr("Deleted"),
+        'R' => tr("Renamed"),
+        'C' => tr("Copied"),
+        'T' => tr("Type changed"),
+        'U' => tr("Conflict"),
+        _ => tr("Changed"),
+    }
+}
+
+/// The mark before a state in the column: a symbol in a colour, or dimmed.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Mark {
+    /// Nothing to say.
+    None,
+    /// Dimmed, no symbol.
+    Ignored,
+    Conflict,
+    Untracked,
+    Added,
+    Deleted,
+    /// Renamed or copied.
+    Moved,
+    /// A folder with changes inside.
+    Inside,
+    Modified,
+}
+
+impl Mark {
+    /// The mark for a change's code.
+    pub fn of(code: char) -> Mark {
+        match code {
+            'U' => Mark::Conflict,
+            'A' => Mark::Added,
+            'D' => Mark::Deleted,
+            'R' | 'C' => Mark::Moved,
+            _ => Mark::Modified,
+        }
+    }
+
+    /// Its symbol and colour (none for `None` and `Ignored`).
+    pub fn symbol(self) -> Option<(&'static str, &'static str)> {
+        match self {
+            Mark::None | Mark::Ignored => None,
+            Mark::Conflict => Some(("exclamationmark.triangle.fill", "red")),
+            Mark::Untracked => Some(("questionmark.circle.fill", "gray")),
+            Mark::Added => Some(("plus.circle.fill", "green")),
+            Mark::Deleted => Some(("minus.circle.fill", "red")),
+            Mark::Moved => Some(("arrow.right.circle.fill", "blue")),
+            Mark::Inside => Some(("circle.fill", "orange")),
+            Mark::Modified => Some(("pencil.circle.fill", "orange")),
+        }
     }
 }
 
@@ -260,20 +397,50 @@ impl Branch {
     /// "origin/main, 2 ahead, 1 behind", or "None".
     pub fn upstream_text(&self) -> String {
         let Some(upstream) = &self.upstream else {
-            return "None".into();
+            return tr_in("upstream", "None");
         };
-        let mut text = upstream.clone();
+        let says = |state: String| {
+            tr_with(
+                "{upstream}, {state}",
+                &[("upstream", upstream), ("state", &state)],
+            )
+        };
+        if self.gone {
+            return says(tr("gone"));
+        }
+        let mut parts = Vec::new();
         if self.ahead > 0 {
-            text.push_str(&format!(", {} ahead", self.ahead));
+            parts.push(tr_with(
+                "{count} ahead",
+                &[("count", &self.ahead.to_string())],
+            ));
         }
         if self.behind > 0 {
-            text.push_str(&format!(", {} behind", self.behind));
+            parts.push(tr_with(
+                "{count} behind",
+                &[("count", &self.behind.to_string())],
+            ));
         }
         if self.ahead == 0 && self.behind == 0 {
-            text.push_str(", up to date");
+            parts.push(tr("up to date"));
         }
-        text
+        says(crate::said::listed(&parts))
     }
+}
+
+/// The submodules with files edited in them, from `git status --porcelain=v2 -z
+/// --no-renames` (`S.M.`, whatever commit they're at).
+pub fn edited_submodules(listed: &str) -> Vec<String> {
+    listed
+        .split('\0')
+        .filter_map(|record| {
+            let fields: Vec<&str> = record.splitn(9, ' ').collect();
+            let [_, _, sub, _, _, _, _, _, path] = fields.as_slice() else {
+                return None;
+            };
+            (sub.starts_with('S') && sub.contains('M')).then(|| (*path).to_owned())
+        })
+        .collect()
 }
 
 #[cfg(test)]
@@ -352,6 +519,25 @@ u UU N... 100644 100644 100644 100644 a b c conflict.txt\0\
             status.column("/repo/src/", "src/", &["/repo/src/lib.rs".to_owned()]),
             vec!["Modified"]
         );
+        // A name the file system keeps decomposed, git's composed (and the other way).
+        let accents =
+            Status::parse("1 .M N... 1 1 1 a b caf\u{e9}/r\u{e9}sum\u{e9}.txt\0".as_bytes());
+        assert_eq!(
+            accents.column(
+                "/r",
+                "",
+                &[
+                    "/r/cafe\u{301}".to_owned(),
+                    "/r/cafe\u{301}/re\u{301}sume\u{301}.txt".to_owned()
+                ]
+            ),
+            vec!["1 change", "Modified"]
+        );
+        let decomposed = Status::parse("? na\u{308}me.txt\0".as_bytes());
+        assert_eq!(
+            decomposed.column("/r", "", &["/r/n\u{e4}me.txt".to_owned()]),
+            vec!["Untracked"]
+        );
         // Two changes below a folder.
         let two = Status::parse(b"1 .M N... 1 1 1 a b d/a\0? d/b\0! d/c\0");
         assert_eq!(
@@ -367,6 +553,12 @@ u UU N... 100644 100644 100644 100644 a b c conflict.txt\0\
         assert_eq!(status.branch.as_ref().unwrap().upstream_text(), "None");
         assert_eq!(status.summary(), "None");
         assert_eq!(Status::parse(b"").branch, None);
+        // An upstream deleted on the server: git gives no ahead and behind.
+        let gone = Status::parse(b"# branch.oid 1\0# branch.head x\0# branch.upstream origin/x\0");
+        let gone = gone.branch.unwrap();
+        assert!(gone.gone && gone.ahead == 0);
+        assert_eq!(gone.upstream_text(), "origin/x, gone");
+        assert!(!Status::parse(SAMPLE).branch.unwrap().gone);
         let detached = Status::parse(b"# branch.oid 1\0# branch.head (detached)\0");
         assert_eq!(detached.branch.unwrap().head, "(detached)");
     }

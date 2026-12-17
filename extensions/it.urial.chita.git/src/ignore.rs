@@ -1,21 +1,43 @@
 //! `.gitignore` kept from the file list: patterns for items, for a kind of file, for a
 //! folder; lines added to what's there without repeating one. Pure.
 
+/// The lines in `now` that weren't in `then`, nor are in `text`, which replaces them both.
+pub fn added_since(then: &str, now: &str, text: &str) -> String {
+    let had = |whole: &str, line: &str| whole.lines().any(|l| l == line);
+    now.lines()
+        .filter(|l| !l.is_empty() && !had(then, l) && !had(text, l))
+        .map(|l| format!("{l}\n"))
+        .collect()
+}
+
 /// The pattern that ignores one item named `name` in the folder the file is in (`/` first,
 /// so it matches there only; a folder ends in `/`).
 pub fn pattern_for(name: &str, is_folder: bool) -> String {
-    let name = name.trim_end_matches('/');
-    let escaped = name
-        .replace('\\', "\\\\")
+    let escaped = escaped(name.trim_end_matches('/'));
+    if is_folder {
+        format!("/{escaped}/")
+    } else {
+        ended(format!("/{escaped}"))
+    }
+}
+
+/// A name as a pattern that matches it alone; a newline, which no pattern can have, as any
+/// one character.
+fn escaped(name: &str) -> String {
+    name.replace('\\', "\\\\")
         .replace('*', "\\*")
         .replace('?', "\\?")
         .replace('[', "\\[")
         .replace('#', "\\#")
-        .replace('!', "\\!");
-    if is_folder {
-        format!("/{escaped}/")
-    } else {
-        format!("/{escaped}")
+        .replace('!', "\\!")
+        .replace(['\n', '\r'], "?")
+}
+
+/// A pattern whose last space git keeps: it drops those not escaped.
+fn ended(pattern: String) -> String {
+    match pattern.strip_suffix(' ') {
+        Some(rest) => format!("{rest}\\ "),
+        None => pattern,
     }
 }
 
@@ -27,13 +49,13 @@ pub fn pattern_for_kind(name: &str) -> Option<String> {
     if stem.is_empty() || ext.is_empty() || ext.contains('/') {
         return None;
     }
-    Some(format!("*.{ext}"))
+    Some(ended(format!("*.{}", escaped(ext))))
 }
 
 /// `text` with `lines` added at the end (each once; a heading line before the first when
 /// the file isn't empty and has none of them yet).
 pub fn with_lines(text: &str, lines: &[String]) -> String {
-    let present: Vec<&str> = text.lines().map(str::trim).collect();
+    let present: Vec<&str> = text.lines().flat_map(|l| [l, l.trim()]).collect();
     let new: Vec<&String> = lines
         .iter()
         .filter(|l| !present.contains(&l.as_str()))
@@ -64,6 +86,13 @@ mod tests {
         assert_eq!(pattern_for("build", true), "/build/");
         assert_eq!(pattern_for("a b.txt", false), "/a b.txt");
         assert_eq!(pattern_for("#1!.log", false), "/\\#1\\!.log");
+        // Git drops a space at the end, and reads a line for each newline.
+        assert_eq!(pattern_for("a  ", false), "/a \\ ");
+        assert_eq!(pattern_for("a ", true), "/a /");
+        assert_eq!(pattern_for("a\nb", false), "/a?b");
+        assert_eq!(pattern_for_kind("a.x[1]"), Some("*.x\\[1]".into()));
+        let spaced = with_lines("", &["/a\\ ".into()]);
+        assert_eq!(with_lines(&spaced, &["/a\\ ".into()]), spaced);
         assert_eq!(pattern_for_kind("x.log"), Some("*.log".into()));
         assert_eq!(pattern_for_kind("Makefile"), None);
         assert_eq!(pattern_for_kind(".env"), None);
