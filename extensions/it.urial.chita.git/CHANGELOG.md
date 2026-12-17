@@ -2,7 +2,7 @@
 
 ## 0.13.0
 
-The first version since 0.9.1, and it needs Chita after 0.1.0 (extension API 2).
+The first version since 0.9.1, and it needs Chita 0.2.0 (extension API 2).
 
 - **Changes** shows the diff beside the files: stage, unstage or discard a file, a change or
   single lines, and commit from the box under the list. Each section says what it holds.

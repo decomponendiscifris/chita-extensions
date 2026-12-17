@@ -340,6 +340,12 @@ fn texts_are_typeset_and_confirm_buttons_never_say_cancel() {
         if outside_code(text).contains('\'') {
             problems.push(format!("{language}: a straight apostrophe in {text:?}"));
         }
+        // A line can't break before : ; ? ! or inside « ».
+        let space = [" ;", " ?", " !", " »", "« ", " : "];
+        let outside = outside_code(text);
+        if language == "fr" && (space.iter().any(|s| outside.contains(s)) || text.ends_with(" :")) {
+            problems.push(format!("fr: a space that breaks in {text:?}"));
+        }
         for broken in broken_bold(text) {
             problems.push(format!("{language}: {broken}"));
         }

@@ -8,7 +8,7 @@
 set -euo pipefail
 
 version="0.1.5"
-sha256="b3f2603d1ad48266109dcf518998e4a86c81500a5707ff60c62a0b24c98e6241"
+sha256="f24ddfa002270e0f7b9aeb3be62fb1cfe92ebece53e4d0b4e8a264b978295dfd"
 root="$(cd "$(dirname "$0")/.." && pwd)"
 tool="$root/.tool/chita"
 url="https://github.com/decomponendiscifris/chita-extensions/releases/download/tools-$version/chita"
