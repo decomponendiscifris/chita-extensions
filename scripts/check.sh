@@ -78,6 +78,11 @@ case "$hosts" in
   *) say "- NETWORK: connects to $hosts. Reviewer: the README must say what is sent there, and why.";;
 esac
 
+# Chita downloads language extensions on its own: there's no one to ask for a beta of one.
+if [ "$language" = 1 ]; then
+  case "$version" in *-*) fail "a language extension can't be a beta ($version): everyone would get it" ;; esac
+fi
+
 # The version moved (when anything users get changed: not for the README, the changelog
 # or the known limits alone), and a changelog mentions it.
 if [ -n "$base" ] && git -C "$root" cat-file -e "$base:$manifest" 2>/dev/null; then

@@ -26,8 +26,8 @@ listed = {e["id"] for e in json.load(open(sys.argv[1])).get("extensions", [])}
 counts = dict.fromkeys(listed, 0)
 for line in sys.stdin:
     name, count = line.rstrip("\n").split("\t")
-    # Packages are named <id>-<version>.chitaext.
-    m = re.fullmatch(r"(.+)-\d+(?:\.\d+){1,2}\.chitaext", name)
+    # Packages are named <id>-<version>.chitaext (a beta: <id>-<version>-<pre-release>).
+    m = re.fullmatch(r"(.+?)-\d+(?:\.\d+){1,2}(?:-[0-9A-Za-z.-]+)?\.chitaext", name)
     if m and m.group(1) in listed:
         counts[m.group(1)] += int(count)
 json.dump(counts, sys.stdout)
