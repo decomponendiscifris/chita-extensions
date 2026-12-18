@@ -78,6 +78,11 @@ case "$hosts" in
   *) say "- NETWORK: connects to $hosts. Reviewer: the README must say what is sent there, and why.";;
 esac
 
+# Chita downloads language extensions on its own: there's no one to ask for a beta of one.
+if [ "$language" = 1 ]; then
+  case "$version" in *-*) fail "a language extension can't be a beta ($version): everyone would get it" ;; esac
+fi
+
 # The version moved (when anything users get changed: not for the README, the changelog
 # or the known limits alone), and a changelog mentions it.
 if [ -n "$base" ] && git -C "$root" cat-file -e "$base:$manifest" 2>/dev/null; then
@@ -86,7 +91,17 @@ if [ -n "$base" ] && git -C "$root" cat-file -e "$base:$manifest" 2>/dev/null; t
   if [ "$old" = "$version" ] && [ -n "$shipped" ]; then
     fail "the version is still $version: bump it for every change users get"
   fi
-  if [ "$(printf '%s\n%s\n' "$old" "$version" | sort -V | tail -1)" != "$version" ]; then
+  # Semver's order, as Chita's: 1.4.0-beta.2 < 1.4.0 (sort -V would put the beta after).
+  if [ "$old" != "$version" ] && ! python3 - "$old" "$version" <<'PY'
+import re, sys
+def key(v):
+    release, _, pre = v.partition("-")
+    nums = [int(n) for n in release.split(".")] + [0] * 3
+    ids = [(0, int(i), "") if i.isdigit() else (1, 0, i) for i in pre.split(".")] if pre else []
+    return (nums[:3], 0 if pre else 1, ids)
+sys.exit(0 if key(sys.argv[2]) > key(sys.argv[1]) else 1)
+PY
+  then
     fail "the version went from $old to $version: it must go up"
   fi
   [ "$old" = "$version" ] || say "- version: $old → $version"

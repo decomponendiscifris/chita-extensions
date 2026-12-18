@@ -26,6 +26,16 @@ ones a script can.
 6. **A version bump for every change** users get. `version` in `extension.json`, and a line
    in the extension's CHANGELOG.
 
+## Betas
+
+To have people try a version before everyone gets it, give it a pre-release, as semver
+writes it: `"version": "1.4.0-beta.1"`, then `1.4.0-beta.2`, and `1.4.0` when it's ready.
+A beta is published like any version, as a GitHub pre-release, and listed apart, in
+`betas.json`: only those who turn on **Get Beta Versions** for your extension (on its store
+page or in Settings › Extensions; on by default with Chita's Nightly channel) get it, and
+Chita's from before betas never see it. When `1.4.0` is out it replaces the betas, for
+everyone. Chita shows a Beta badge beside a beta, and beside any version before 1.0.
+
 ## How
 
 Where commands and columns show is up to your manifest: see [sdk/MANIFEST.md](sdk/MANIFEST.md).

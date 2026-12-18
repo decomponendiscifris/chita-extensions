@@ -7,6 +7,10 @@
 # A language extension (`languages/<id>`) goes in SITE/languages.json instead, which Chita
 # reads to download code colors when a file needs them; nothing of it goes on the site.
 #
+# A beta (a version with a pre-release, `1.4.0-beta.1`) is released as a pre-release and goes
+# in SITE/betas.json, for those who ask Chita for the extension's betas, with its assets under
+# SITE/beta/<id>/ (the release's stay as they are). The release it leads to takes it off.
+#
 #   scripts/publish.sh extensions/<id> SITE
 #   scripts/publish.sh languages/<id> SITE
 #
@@ -31,6 +35,8 @@ tag="$id-$version"
 language="$(python3 -c 'import json,sys; print(1 if json.load(open(sys.argv[1])).get("contributes",{}).get("languages") else 0)' "$dir/extension.json")"
 listing="$site/catalog.json"
 [ "$language" = 1 ] && listing="$site/languages.json"
+beta=0
+case "$version" in *-*) beta=1; listing="$site/betas.json" ;; esac
 
 out="$(mktemp -d)"
 trap 'rm -rf "$out"' EXIT
@@ -69,7 +75,9 @@ else
     ' "$dir/CHANGELOG.md" > "$notes"
   fi
   [ -s "$notes" ] || echo "$name $version." > "$notes"
-  gh release create "$tag" "$package" --repo "$repo" --title "$name $version" --notes-file "$notes"
+  kind=()
+  [ "$beta" = 1 ] && kind=(--prerelease)
+  gh release create "$tag" "$package" --repo "$repo" --title "$name $version" ${kind[@]+"${kind[@]}"} --notes-file "$notes"
 fi
 "$chita" ext check "$package"
 
@@ -93,14 +101,23 @@ for line in sys.stdin.read().splitlines():
         seen.append(who)
 print(",".join(seen))
 ')"
-mkdir -p "$site/$id"
+# A beta's assets beside the release's, never over them.
+assets="$site/$id"
+assets_url="$pages"
+if [ "$beta" = 1 ]; then
+  assets="$site/beta/$id"
+  assets_url="$pages/beta"
+fi
+mkdir -p "$assets"
 for asset in icon.png README.md CHANGELOG.md; do
-  if [ -f "$dir/$asset" ]; then cp "$dir/$asset" "$site/$id/$asset"; else rm -f "$site/$id/$asset"; fi
+  if [ -f "$dir/$asset" ]; then cp "$dir/$asset" "$assets/$asset"; else rm -f "$assets/$asset"; fi
 done
-rm -rf "$site/$id/screenshots"
-[ -d "$dir/screenshots" ] && cp -R "$dir/screenshots" "$site/$id/screenshots"
+rm -rf "$assets/screenshots"
+[ -d "$dir/screenshots" ] && cp -R "$dir/screenshots" "$assets/screenshots"
+# The tool lists a beta in betas.json next to the catalog, and a release in the catalog,
+# dropping the betas it reaches.
 "$chita" ext catalog --list "$site/catalog.json" --key "$key" "$package" --url "$url" \
   --repository "https://github.com/$repo/tree/main/$dir" \
-  --site "$pages" --source "$dir" --contributors "$contributors"
+  --site "$assets_url" --source "$dir" --contributors "$contributors"
 [ -f "$site/revoked.json" ] || "$chita" ext revoke --list "$site/revoked.json" --key "$key"
 echo "published $tag"
