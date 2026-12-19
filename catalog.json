@@ -1,5 +1,5 @@
 {
-  "issued": "2026-12-17T21:21:16Z",
+  "issued": "2026-12-19T10:03:08Z",
   "extensions": [
     {
       "id": "it.urial.chita.git",
@@ -180,9 +180,9 @@
       "contributors": [
         "decomponendiscifris"
       ],
-      "downloads": 22
+      "downloads": 23
     }
   ],
   "signer": "2d216e5e51f98d22f18ae66e5c3f3610694de877f83e04663861831048a76343",
-  "signature": "27c1dc38ce447d4139afc4a4903bb9ec81c2025beed9c7d2d1e1f494eae6b5359c0739dc68687dadb2d2a1b946c2923b2a55c6257ea8900212aed8a126b7780c"
+  "signature": "32b5eea4a91956592ae806fd97367ebacc1e61c0a374b3400dd62cd4d6a6142260876027c1952d9dc871cec8f9dd2d24e3df311b99c7ca5a5edc2ce9574b3200"
 }
