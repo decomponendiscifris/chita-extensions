@@ -1,0 +1,5 @@
+# The extension the store shows first, in the banner at the top of its front page: an id
+# from extensions/, on the first line that isn't a comment. None (or an empty file): Chita
+# chooses one. Changed by a pull request like any other; the publish workflow signs it into
+# the catalog.
+it.urial.chita.git

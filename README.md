@@ -43,7 +43,9 @@ licenses, ids, permissions and binaries are what the review holds you to.
 ## Layout
 
 - `extensions/<id>/`: one folder per extension, named by its id, with `extension.json`, the
-  source, a README and a CHANGELOG.
+  source, a README, a CHANGELOG, `screenshots/` (1 to 10 PNG or JPEG, at most 4 MB and
+  4096 pixels a side, shown in their names' order) and, best, a 512×512 `icon.png`.
+- `store/featured`: the extension the store shows first, in its banner.
 - `sdk/rust`: the Rust SDK (`chita-ext-sdk`, also on
   [crates.io](https://crates.io/crates/chita-ext-sdk) for extensions kept elsewhere).
   `sdk/assemblyscript/chita.ts`: the AssemblyScript SDK. Both come from Chita's repository,
@@ -53,8 +55,8 @@ licenses, ids, permissions and binaries are what the review holds you to.
   (`chita-highlight`, also from Chita's repository). The store doesn't list them: they go in
   `languages.json` next to the catalog, and Chita downloads one the first time a file needs
   it. Each module carries its grammar's licence (`LICENSES.txt`).
-- `scripts/`: what CI runs (`check.sh` on pull requests, `publish.sh` on merge) and
-  `tool.sh`.
+- `scripts/`: what CI runs (`check.sh` on pull requests, `publish.sh` on merge, both with
+  `store-assets.sh` for the icon and screenshots) and `tool.sh`.
 - `.github/workflows/`: `check.yml` (pull requests: no secrets, fresh runners) and
   `publish.yml` (merges to `main`: build, sign with the store key, release, catalog).
 

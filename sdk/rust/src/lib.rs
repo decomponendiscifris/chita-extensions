@@ -416,7 +416,7 @@ pub struct CommandResult {
     pub output: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub prompt: Option<Prompt>,
-    /// A unified diff, shown coloured (the Inspector, for a screen's selection).
+    /// A unified diff, shown coloured (the preview, for a screen's selection).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub diff: Option<String>,
     /// A title for the output or the diff.
@@ -1025,7 +1025,7 @@ impl CommandResult {
         }
     }
 
-    /// A diff to show (the Inspector).
+    /// A diff to show (the preview).
     pub fn diff(title: impl Into<String>, text: impl Into<String>) -> Self {
         CommandResult {
             diff: Some(text.into()),
@@ -1672,6 +1672,12 @@ pub struct ScreenArgument {
     /// when the user went to it some other way.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub item: String,
+    /// The window is in Focus: the sidebar and every bar are put away, so the screen has
+    /// more room (rows with more in them, say). One that changes with it says so
+    /// ([`Screen::follows_focus`]), to be asked for again when the user goes in or out.
+    /// Always `false` before Chita 0.3.0.
+    #[serde(default, skip_serializing_if = "crate::is_false")]
+    pub focus: bool,
 }
 
 /// The id of an action Chita handles itself: the screen it's on is asked again with
@@ -1679,7 +1685,7 @@ pub struct ScreenArgument {
 pub const MORE: &str = "more";
 
 /// A screen: sections of rows, drawn by Chita in place of the file list, with a toolbar, a
-/// search over the rows (Chita's), a selection, and the Inspector showing what `inspector`
+/// search over the rows (Chita's), a selection, and the preview showing what `inspector`
 /// (a command id) gives back for the selected rows (a diff, output), or the screen itself
 /// beside the rows (`detail`). A [`Composer`] under the rows takes a text (a commit message)
 /// to a command.
@@ -1706,17 +1712,21 @@ pub struct Screen {
     /// "single" (the default), "multiple" or "none".
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub selection: String,
-    /// The command Chita calls for the selected rows, whose result the Inspector shows.
+    /// The command Chita calls for the selected rows, whose result the preview shows.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub inspector: Option<String>,
     /// Where that result shows: "inspector" (the default), or "beside" the rows in the
     /// screen itself (to the right, or below them when the pane is narrow), so a diff is
-    /// there without opening the Inspector.
+    /// there without opening the preview.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub detail: String,
     /// A box under the rows for a text that goes to a command (a commit message).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub composer: Option<Composer>,
+    /// It's laid out for Focus ([`ScreenArgument::focus`]): Chita asks for it again when the
+    /// user goes in or out of it. Left `false`, Focus costs the extension nothing.
+    #[serde(default, skip_serializing_if = "crate::is_false")]
+    pub follows_focus: bool,
 }
 
 /// A side of a screen: what it's about ([`ScreenArgument::item`]; empty for the one shown
@@ -1857,6 +1867,12 @@ impl Screen {
 
     pub fn empty_symbol(mut self, name: impl Into<String>) -> Self {
         self.empty_symbol = name.into();
+        self
+    }
+
+    /// Asked for again when the user goes in or out of Focus ([`ScreenArgument::focus`]).
+    pub fn follows_focus(mut self) -> Self {
+        self.follows_focus = true;
         self
     }
 

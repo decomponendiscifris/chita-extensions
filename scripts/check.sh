@@ -8,8 +8,9 @@
 # Environment: PR_AUTHOR (CI: the pull request's author, for io.github ids).
 #
 # Read the manifest as Chita does; check the id's claim; the README must name every host the
-# extension connects to; the version must have moved from BASE; build; the module at most
-# 8 MB (16 MB for a language extension: a grammar's tables are large); the Rust tests.
+# extension connects to; the version must have moved from BASE; what the store shows
+# (README, icon, screenshots: scripts/store-assets.sh); build; the module at most 8 MB
+# (16 MB for a language extension: a grammar's tables are large); the Rust tests.
 # Everything goes to the job summary when there is one.
 set -euo pipefail
 
@@ -113,26 +114,15 @@ elif [ "$language" != 1 ]; then
 fi
 
 # What the store shows: a README (required), an icon (512×512 PNG when there), screenshots
-# (PNG, when there), categories (recommended). Nothing for a language extension.
+# (required: scripts/store-assets.sh), categories (recommended). Nothing for a language
+# extension.
 if [ "$language" = 1 ]; then
   [ -f "$dir/LICENSES.txt" ] || fail "no LICENSES.txt: the grammar's licence goes in the module"
   say "- a language extension: not shown in the store"
 else
 [ -f "$dir/README.md" ] || fail "no README.md: the store shows it on the extension's page"
-if [ -f "$dir/icon.png" ]; then
-  w="$(sips -g pixelWidth "$dir/icon.png" | awk '/pixelWidth/ {print $2}')"
-  h="$(sips -g pixelHeight "$dir/icon.png" | awk '/pixelHeight/ {print $2}')"
-  [ "$w" = "512" ] && [ "$h" = "512" ] || fail "icon.png is ${w}×${h}; the store wants 512×512"
-  say "- icon: 512×512"
-else
-  say "- no icon.png (the store shows a generic one; add a 512×512 PNG)"
-fi
-if [ -d "$dir/screenshots" ]; then
-  for shot in "$dir"/screenshots/*; do
-    case "$shot" in *.png|*.jpg) ;; *) fail "screenshots/ holds $(basename "$shot"): PNG or JPEG only";; esac
-  done
-  say "- screenshots: $(ls "$dir/screenshots" | wc -l | tr -d ' ')"
-fi
+assets="$("$root/scripts/store-assets.sh" "$dir")" || { say "$assets"; fail "what the store shows isn't as it wants it (above)"; }
+say "$assets"
 categories="$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1])).get("categories",[])))' "$manifest")"
 [ "$categories" != "0" ] || say "- no categories (the store files it under Other; name up to three)"
 fi

@@ -1,7 +1,7 @@
 {
   "id": "it.urial.chita.git",
   "name": "Git",
-  "version": "0.13.0",
+  "version": "0.13.1",
   "api": 2,
   "author": "Chita",
   "description": "A repository as a place in Chita: a header with the branch and what changed, and a branch menu with git flow’s steps; Changes with staging line by line, conflicts resolved place by place, and stashes; History with the commit graph, search and undo; branches, tags, servers, worktrees, submodules and Git LFS; a Git column and who changed each line. Pull requests and issues on GitHub, GitLab, Gitea, Forgejo and Codeberg, pull requests on Bitbucket, and the same on the GitHub Enterprise Server, GitLab Self-Managed, Gitea and Forgejo servers you add; GitHub releases, your inbox of reviews and notifications, forks, and publishing a repository on GitHub. Runs the git on this Mac in the folder you’re viewing.",
@@ -13,6 +13,16 @@
     "ja": "リポジトリをChitaの中の1つの場所として扱います。ブランチと変更内容を示すヘッダと、git flowの手順を含むブランチメニュー。行単位のステージング、箇所ごとの競合の解決、スタッシュを備えた「変更」。コミットグラフ、検索、元に戻す操作を備えた「履歴」。ブランチ、タグ、サーバ、ワークツリー、サブモジュール、Git LFS。Git列と各行の変更者。GitHub、GitLab、Gitea、Forgejo、CodebergのプルリクエストとIssue、Bitbucketのプルリクエスト。追加したGitHub Enterprise Server、GitLab Self-Managed、Gitea、Forgejoのサーバでも同じように使えます。GitHubのリリース、レビューと通知の受信トレイ、フォーク、GitHubでのリポジトリの公開。表示中のフォルダで、このMacのgitを実行します。",
     "pt-BR": "Um repositório como um lugar no Chita: um cabeçalho com o branch e o que mudou, e um menu do branch com os passos do git flow; Alterações, com preparação linha por linha, conflitos resolvidos trecho por trecho e stashes; Histórico, com o gráfico de commits, busca e desfazer; branches, tags, servidores, worktrees, submódulos e Git LFS; uma coluna Git e quem alterou cada linha. Pull requests e issues no GitHub, GitLab, Gitea, Forgejo e Codeberg, pull requests no Bitbucket, e o mesmo nos servidores GitHub Enterprise Server, GitLab Self-Managed, Gitea e Forgejo que você adicionar; releases do GitHub, sua caixa de entrada de revisões e notificações, forks e a publicação de um repositório no GitHub. Usa o git deste Mac na pasta que você está vendo.",
     "zh-Hans": "在 Chita 中像浏览位置一样使用仓库：标题栏显示分支和更改，分支菜单包含 git flow 的各个步骤；“更改”可逐行暂存、逐处解决冲突并使用储藏；“历史记录”提供提交图、搜索和撤销；还有分支、标签、服务器、工作树、子模块和 Git LFS，以及 Git 列和每行的更改者。支持 GitHub、GitLab、Gitea、Forgejo 和 Codeberg 的拉取请求与议题、Bitbucket 的拉取请求，你添加的 GitHub Enterprise Server、GitLab Self-Managed、Gitea 和 Forgejo 服务器也同样支持；还包括 GitHub 发行版、汇集审阅和通知的收件箱、派生，以及将仓库发布到 GitHub。在你查看的文件夹中运行这台 Mac 上的 git。"
+  },
+  "summary": "Branches, changes and pull requests, right in your folders",
+  "summaries": {
+    "de": "Branches, Änderungen und Pull Requests direkt in deinen Ordnern",
+    "es": "Ramas, cambios y pull requests, directamente en tus carpetas",
+    "fr": "Branches, modifications et pull requests, directement dans vos dossiers",
+    "it": "Branch, modifiche e pull request, direttamente nelle tue cartelle",
+    "ja": "ブランチ、変更、プルリクエストをフォルダの中でそのまま",
+    "pt-BR": "Branches, alterações e pull requests, direto nas suas pastas",
+    "zh-Hans": "分支、更改和拉取请求，直接在你的文件夹中"
   },
   "module": "chita_git.wasm",
   "categories": [

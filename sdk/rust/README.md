@@ -43,6 +43,12 @@ The extensions themselves, the AssemblyScript SDK and examples are in
 | 0.2 | 2 | 0.2.0 or later |
 | 0.1 | 1 | 0.1.0 or later |
 
+### Next
+
+- Focus, where Chita shows only the content: `ScreenArgument::focus` says the window is in
+  it, and a screen that changes with it says so with `Screen::follows_focus`, to be asked for
+  again when the user goes in or out. Chita 0.3.0 or later; before, it's never in Focus.
+
 ### 0.2.0
 
 - Sites, through Chita and with the user's yes: `Connection`, `Response`.

@@ -286,7 +286,7 @@ fn short(label: &str) -> &str {
     }
 }
 
-/// What each side has at a place, for the Inspector, in a fixed-width font.
+/// What each side has at a place, for the preview, in a fixed-width font.
 pub fn sides(c: &Conflict) -> Vec<Post> {
     let side = |title: String, text: &str, symbol: &str, color: &str| {
         let post = Post::new(title, "").symbol(symbol, color);
