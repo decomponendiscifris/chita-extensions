@@ -25,7 +25,7 @@ A repository as a place in Chita, from the folder you're viewing:
   **Issues** (all but Bitbucket) and GitHub's **releases**.
 - **Your inbox**: the pull requests waiting for your review, yours, and your GitHub
   notifications. **Fork** a repository and **publish** a new one on GitHub.
-- A **Git column** and icon marks with each item's state, a **Git panel** in the Inspector,
+- A **Git column** and icon marks with each item's state, a **Git panel** in the preview,
   and the .gitignore commands in the menus.
 
 Everything runs the real `git` on your Mac, through Chita, in the folder you're viewing.

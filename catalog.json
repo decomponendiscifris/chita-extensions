@@ -1,10 +1,10 @@
 {
-  "issued": "2026-12-19T10:03:08Z",
+  "issued": "2026-12-23T13:03:19Z",
   "extensions": [
     {
       "id": "it.urial.chita.git",
       "name": "Git",
-      "version": "0.13.0",
+      "version": "0.13.1",
       "author": "Chita",
       "description": "A repository as a place in Chita: a header with the branch and what changed, and a branch menu with git flow’s steps; Changes with staging line by line, conflicts resolved place by place, and stashes; History with the commit graph, search and undo; branches, tags, servers, worktrees, submodules and Git LFS; a Git column and who changed each line. Pull requests and issues on GitHub, GitLab, Gitea, Forgejo and Codeberg, pull requests on Bitbucket, and the same on the GitHub Enterprise Server, GitLab Self-Managed, Gitea and Forgejo servers you add; GitHub releases, your inbox of reviews and notifications, forks, and publishing a repository on GitHub. Runs the git on this Mac in the folder you’re viewing.",
       "descriptions": {
@@ -15,6 +15,16 @@
         "ja": "リポジトリをChitaの中の1つの場所として扱います。ブランチと変更内容を示すヘッダと、git flowの手順を含むブランチメニュー。行単位のステージング、箇所ごとの競合の解決、スタッシュを備えた「変更」。コミットグラフ、検索、元に戻す操作を備えた「履歴」。ブランチ、タグ、サーバ、ワークツリー、サブモジュール、Git LFS。Git列と各行の変更者。GitHub、GitLab、Gitea、Forgejo、CodebergのプルリクエストとIssue、Bitbucketのプルリクエスト。追加したGitHub Enterprise Server、GitLab Self-Managed、Gitea、Forgejoのサーバでも同じように使えます。GitHubのリリース、レビューと通知の受信トレイ、フォーク、GitHubでのリポジトリの公開。表示中のフォルダで、このMacのgitを実行します。",
         "pt-BR": "Um repositório como um lugar no Chita: um cabeçalho com o branch e o que mudou, e um menu do branch com os passos do git flow; Alterações, com preparação linha por linha, conflitos resolvidos trecho por trecho e stashes; Histórico, com o gráfico de commits, busca e desfazer; branches, tags, servidores, worktrees, submódulos e Git LFS; uma coluna Git e quem alterou cada linha. Pull requests e issues no GitHub, GitLab, Gitea, Forgejo e Codeberg, pull requests no Bitbucket, e o mesmo nos servidores GitHub Enterprise Server, GitLab Self-Managed, Gitea e Forgejo que você adicionar; releases do GitHub, sua caixa de entrada de revisões e notificações, forks e a publicação de um repositório no GitHub. Usa o git deste Mac na pasta que você está vendo.",
         "zh-Hans": "在 Chita 中像浏览位置一样使用仓库：标题栏显示分支和更改，分支菜单包含 git flow 的各个步骤；“更改”可逐行暂存、逐处解决冲突并使用储藏；“历史记录”提供提交图、搜索和撤销；还有分支、标签、服务器、工作树、子模块和 Git LFS，以及 Git 列和每行的更改者。支持 GitHub、GitLab、Gitea、Forgejo 和 Codeberg 的拉取请求与议题、Bitbucket 的拉取请求，你添加的 GitHub Enterprise Server、GitLab Self-Managed、Gitea 和 Forgejo 服务器也同样支持；还包括 GitHub 发行版、汇集审阅和通知的收件箱、派生，以及将仓库发布到 GitHub。在你查看的文件夹中运行这台 Mac 上的 git。"
+      },
+      "summary": "Branches, changes and pull requests, right in your folders",
+      "summaries": {
+        "de": "Branches, Änderungen und Pull Requests direkt in deinen Ordnern",
+        "es": "Ramas, cambios y pull requests, directamente en tus carpetas",
+        "fr": "Branches, modifications et pull requests, directement dans vos dossiers",
+        "it": "Branch, modifiche e pull request, direttamente nelle tue cartelle",
+        "ja": "ブランチ、変更、プルリクエストをフォルダの中でそのまま",
+        "pt-BR": "Branches, alterações e pull requests, direto nas suas pastas",
+        "zh-Hans": "分支、更改和拉取请求，直接在你的文件夹中"
       },
       "categories": [
         "Developer Tools"
@@ -32,9 +42,9 @@
         "account_wide"
       ],
       "api": 2,
-      "url": "https://github.com/decomponendiscifris/chita-extensions/releases/download/it.urial.chita.git-0.13.0/it.urial.chita.git-0.13.0.chitaext",
-      "sha256": "3c6030336a4c1e0bc3b230cca954fcfc505ad6198d94dbfb4fd45a3af797dd16",
-      "size": 1099421,
+      "url": "https://github.com/decomponendiscifris/chita-extensions/releases/download/it.urial.chita.git-0.13.1/it.urial.chita.git-0.13.1.chitaext",
+      "sha256": "40e0ca17cca71d7947f80ed99a72966c10a0eb5926ceb0bb47b115558a879829",
+      "size": 1099865,
       "published": "2026-11-05T20:09:59Z",
       "repository": "https://github.com/decomponendiscifris/chita-extensions/tree/main/extensions/it.urial.chita.git",
       "commands": [
@@ -42,127 +52,210 @@
           "id": "stage",
           "title": "Stage",
           "description": "Adds the selected items to the next commit.",
-          "when": "selection"
+          "when": "selection",
+          "symbol": "plus.circle",
+          "group": "Staging",
+          "menu": "items",
+          "place": "context"
         },
         {
           "id": "unstage",
           "title": "Unstage",
           "description": "Takes the selected items out of the next commit.",
-          "when": "selection"
+          "when": "selection",
+          "symbol": "minus.circle",
+          "group": "Staging",
+          "menu": "items",
+          "place": "context"
         },
         {
           "id": "ignore",
           "title": "Ignore",
           "description": "Adds the selected items to .gitignore.",
-          "when": "selection"
+          "when": "selection",
+          "symbol": "eye.slash",
+          "group": "Ignoring",
+          "menu": "items",
+          "place": "context"
         },
         {
           "id": "ignore-ext",
           "title": "Ignore All Files of This Kind",
           "description": "Adds the selected items’ extensions to .gitignore.",
-          "when": "selection"
+          "when": "selection",
+          "symbol": "eye.slash",
+          "group": "Ignoring",
+          "menu": "items",
+          "place": "context"
         },
         {
           "id": "ignore-local",
           "title": "Ignore on This Mac Only",
           "description": "Ignores the selected items here only (.git/info/exclude), never committed.",
-          "when": "selection"
+          "when": "selection",
+          "symbol": "eye.slash",
+          "group": "Ignoring",
+          "menu": "items",
+          "place": "context"
         },
         {
           "id": "untrack",
           "title": "Stop Tracking, Keep the File",
           "description": "Takes the selected items out of git and ignores them; the files stay.",
-          "when": "selection"
+          "when": "selection",
+          "symbol": "xmark.circle",
+          "group": "Ignoring",
+          "menu": "items",
+          "place": "context"
         },
         {
           "id": "lfs-pull-selected",
           "title": "Download Large Files",
           "description": "Downloads the selected files Git LFS keeps on the server.",
-          "when": "selection"
+          "when": "selection",
+          "symbol": "arrow.down.circle",
+          "group": "Large Files",
+          "menu": "items",
+          "place": "context"
         },
         {
           "id": "lfs-lock",
           "title": "Lock on the Server",
           "description": "Locks the selected files Git LFS keeps, so only you push changes to them.",
-          "when": "selection"
+          "when": "selection",
+          "symbol": "lock",
+          "group": "Large Files",
+          "menu": "items",
+          "place": "context"
         },
         {
           "id": "lfs-unlock",
           "title": "Unlock on the Server",
           "description": "Unlocks the selected files you locked, so anyone may push changes to them.",
-          "when": "selection"
+          "when": "selection",
+          "symbol": "lock.open",
+          "group": "Large Files",
+          "menu": "items",
+          "place": "context"
         },
         {
           "id": "lfs-track",
           "title": "Keep This Kind with Git LFS",
           "description": "Has Git LFS keep the selected items’ kind of file on the server, outside the repository’s history.",
-          "when": "selection"
+          "when": "selection",
+          "symbol": "archivebox",
+          "group": "Large Files",
+          "menu": "items",
+          "place": "context"
         },
         {
           "id": "edit-ignore",
           "title": "Edit .gitignore…",
           "description": "Opens the folder’s .gitignore to edit, with templates to insert.",
-          "when": "folder"
+          "when": "folder",
+          "symbol": "doc.text",
+          "group": "Ignoring",
+          "place": "context"
         },
         {
           "id": "file-history",
           "title": "History of This File",
           "description": "Shows the versions of the selected file, renames followed: open, restore or save a copy of any of them.",
-          "when": "file"
+          "when": "file",
+          "symbol": "clock.arrow.circlepath",
+          "group": "History",
+          "menu": "items",
+          "place": "context"
         },
         {
           "id": "blame",
           "title": "Who Changed Each Line",
           "description": "Shows who last changed each line of the selected file, and in which commit.",
-          "when": "file"
+          "when": "file",
+          "symbol": "person.text.rectangle",
+          "group": "History",
+          "menu": "items",
+          "place": "context"
         },
         {
           "id": "commit",
           "title": "Commit…",
           "description": "Commits what’s staged, asking for the message.",
-          "when": "folder"
+          "when": "folder",
+          "symbol": "checkmark.circle",
+          "group": "Repository",
+          "menu": "folder",
+          "place": "context"
         },
         {
           "id": "changes",
           "title": "Show Changes",
           "description": "Shows the diff of what changed since the last commit.",
-          "when": "folder"
+          "when": "folder",
+          "symbol": "plus.forwardslash.minus",
+          "group": "Repository",
+          "menu": "folder",
+          "place": "context"
         },
         {
           "id": "history",
           "title": "Show History",
           "description": "Shows the last commits of the repository.",
-          "when": "folder"
+          "when": "folder",
+          "symbol": "clock",
+          "group": "Repository",
+          "menu": "folder",
+          "place": "context"
         },
         {
           "id": "fetch",
           "title": "Fetch",
           "description": "Fetches from the configured upstream.",
-          "when": "folder"
+          "when": "folder",
+          "symbol": "arrow.down.to.line",
+          "group": "Server",
+          "menu": "folder",
+          "place": "context"
         },
         {
           "id": "pull",
           "title": "Pull",
           "description": "Pulls from the configured upstream.",
-          "when": "folder"
+          "when": "folder",
+          "symbol": "arrow.down",
+          "group": "Server",
+          "menu": "folder",
+          "place": "context"
         },
         {
           "id": "push",
           "title": "Push",
           "description": "Pushes to the configured upstream.",
-          "when": "folder"
+          "when": "folder",
+          "symbol": "arrow.up",
+          "group": "Server",
+          "menu": "folder",
+          "place": "context"
         },
         {
           "id": "clone",
           "title": "Clone Repository Here…",
           "description": "Clones a repository into this folder from an address you type into Chita’s own prompt.",
-          "when": "folder"
+          "when": "folder",
+          "symbol": "arrow.down.circle",
+          "group": "New Repository",
+          "menu": "folder",
+          "place": "outside"
         },
         {
           "id": "init",
           "title": "Make a Repository Here",
           "description": "Starts a repository in this folder, on the branch main.",
-          "when": "folder"
+          "when": "folder",
+          "symbol": "plus.square",
+          "group": "New Repository",
+          "menu": "folder",
+          "place": "outside"
         }
       ],
       "columns": [
@@ -173,16 +266,47 @@
         "Git"
       ],
       "icon": "https://decomponendiscifris.github.io/chita-extensions/it.urial.chita.git/icon.png",
-      "screenshots": [],
+      "screenshots": [
+        "https://decomponendiscifris.github.io/chita-extensions/it.urial.chita.git/screenshots/1-changes.png",
+        "https://decomponendiscifris.github.io/chita-extensions/it.urial.chita.git/screenshots/2-history.png"
+      ],
       "readme": "https://decomponendiscifris.github.io/chita-extensions/it.urial.chita.git/README.md",
       "changelog": "https://decomponendiscifris.github.io/chita-extensions/it.urial.chita.git/CHANGELOG.md",
-      "updated": "2026-12-17T20:26:27Z",
+      "updated": "2026-12-23T13:03:04Z",
       "contributors": [
         "decomponendiscifris"
       ],
-      "downloads": 23
+      "downloads": 24,
+      "contexts": [
+        {
+          "title": "Git repository",
+          "symbol": "arrow.triangle.branch",
+          "marker": ".git",
+          "screens": [
+            "Changes",
+            "History",
+            "Pull Requests",
+            "Issues",
+            "Worktrees"
+          ],
+          "follows_moves": true
+        }
+      ],
+      "column_places": [
+        "context",
+        "context"
+      ],
+      "hashes": {
+        "https://decomponendiscifris.github.io/chita-extensions/it.urial.chita.git/CHANGELOG.md": "be028894b690a1a88329b80c3e1f58051a14ffb363b7a93ee8a98cac0e8e184c",
+        "https://decomponendiscifris.github.io/chita-extensions/it.urial.chita.git/README.md": "5bab1f1afbdba2c4e6164c58e8e7f90f319fca863155f2793c18dc3f244cdd23",
+        "https://decomponendiscifris.github.io/chita-extensions/it.urial.chita.git/icon.png": "9e14de35e995fd7a23afedc27fcb2ee8710c5e1f71b8983ea86ca88a7379d680",
+        "https://decomponendiscifris.github.io/chita-extensions/it.urial.chita.git/screenshots/1-changes.png": "55d15682f63f0d2992b14f3d90c0d65b3db9c8e7dde5a2317f2ca623462a2ead",
+        "https://decomponendiscifris.github.io/chita-extensions/it.urial.chita.git/screenshots/2-history.png": "9e255a2c346e8854be0049f7a1369305cd6b4459fbfb281be4b98326f366315e"
+      }
     }
   ],
+  "featured": "it.urial.chita.git",
   "signer": "2d216e5e51f98d22f18ae66e5c3f3610694de877f83e04663861831048a76343",
-  "signature": "32b5eea4a91956592ae806fd97367ebacc1e61c0a374b3400dd62cd4d6a6142260876027c1952d9dc871cec8f9dd2d24e3df311b99c7ca5a5edc2ce9574b3200"
+  "signature": "fc218c9a933c78d863e29f848df147c2eed3152fd14b96abf5861ffce15b71249b95c7b4b920b42333665251a35a7427e637949801f5355aef70d37e0a1b6103",
+  "seal_all": "96ae6d3bf2fff1feff8b7190ce5a94d196a467eb9b3d569eb9def3fa2b3758bcfabaf43b710b1ac18e098d393377ce249e8cfb55dc1685ca2c8e3b19cefea003"
 }

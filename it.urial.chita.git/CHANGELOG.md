@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.1
+
+- The store shows a short summary in every language, and screenshots of Changes and
+  History.
+- The README calls the pane beside the files the preview, as Chita does from 0.3.0.
+
 ## 0.13.0
 
 The first version since 0.9.1, and it needs Chita 0.2.0 (extension API 2).
