@@ -72,12 +72,7 @@ jobs:
           # The extension the store shows first: store/featured (an id, or none for Chita's
           # choice), signed into the catalog.
           featured="$(grep -v -E '^[[:space:]]*(#|$)' store/featured 2>/dev/null | head -1 | tr -d '[:space:]' || true)"
-          chita="$(scripts/tool.sh)"
-          if "$chita" ext feature --help >/dev/null 2>&1; then
-            "$chita" ext feature --list site/catalog.json --key "$key" ${featured:+"$featured"}
-          else
-            echo "the pinned tools can't choose the featured extension yet (tools 0.1.7 can): Chita chooses"
-          fi
+          "$(scripts/tool.sh)" ext feature --list site/catalog.json --key "$key" ${featured:+"$featured"}
           rm -f "$key"
       - name: Push the catalog
         run: |
