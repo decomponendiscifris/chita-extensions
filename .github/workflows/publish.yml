@@ -8,7 +8,7 @@ name: Publish
 on:
   push:
     branches: [main]
-    paths: [extensions/**, languages/**, sdk/**, scripts/**, .github/workflows/publish.yml]
+    paths: [extensions/**, languages/**, sdk/**, scripts/**, store/**, .github/workflows/publish.yml]
   # Once a day: the download counts in the catalog (scripts/downloads.sh).
   schedule:
     - cron: "17 4 * * *"
@@ -69,6 +69,10 @@ jobs:
             scripts/publish.sh "$dir" site
           done
           scripts/downloads.sh site
+          # The extension the store shows first: store/featured (an id, or none for Chita's
+          # choice), signed into the catalog.
+          featured="$(grep -v -E '^[[:space:]]*(#|$)' store/featured 2>/dev/null | head -1 | tr -d '[:space:]' || true)"
+          "$(scripts/tool.sh)" ext feature --list site/catalog.json --key "$key" ${featured:+"$featured"}
           rm -f "$key"
       - name: Push the catalog
         run: |

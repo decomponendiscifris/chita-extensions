@@ -61,6 +61,8 @@ if gh release view "$tag" --repo "$repo" >/dev/null 2>&1; then
   echo "$tag is released but not listed: listing it"
   gh release download "$tag" --repo "$repo" --dir "$out" --pattern "$tag.chitaext"
 else
+  # What the catalog would refuse stops it here, before anything is released.
+  [ "$language" = 1 ] || "$root/scripts/store-assets.sh" "$dir"
   if [ -f "$dir/package.json" ] && [ ! -d "$dir/node_modules" ]; then
     (cd "$dir" && npm ci --no-audit --no-fund)
   fi

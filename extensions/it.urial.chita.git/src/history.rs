@@ -681,7 +681,7 @@ pub fn search(commits: &[Commit], search: &Search, branch: Option<&str>) -> Scre
 }
 
 /// The File screen: one file's commits, newest first, each with its version to look at
-/// in the Inspector or to bring back.
+/// in the preview or to bring back.
 /// A file's versions. Each commit comes with the file's path from the root at that commit
 /// (another one before a rename): a row's id is the commit, the name in the folder, and
 /// that path.

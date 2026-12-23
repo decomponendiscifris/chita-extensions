@@ -1,7 +1,7 @@
 //! The Git extension: built on the same API as every extension (`chita-ext-sdk`). It runs
 //! the `git` on this Mac through Chita, in the folder being viewed, and shows what it says:
 //! a repository as a place (the header with the branch and the state, the Changes and
-//! Branches screens, the diff of what's selected in the Inspector), a column with each
+//! Branches screens, the diff of what's selected in the preview), a column with each
 //! item's state, a panel, and commands to commit, fetch, pull, push and keep `.gitignore`.
 
 use chita_ext_sdk::{
@@ -1476,7 +1476,7 @@ fn carry_out(argument: CommandArgument) -> CommandResult {
         return result;
     }
     // A command changes the repository: nothing read before is good after it. What the
-    // Inspector asks for only looks.
+    // preview asks for only looks.
     if !matches!(
         argument.command.as_str(),
         "diff" | "commit-show" | "file-version" | "branch-log" | "commit-check"

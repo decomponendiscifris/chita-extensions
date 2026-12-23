@@ -41,7 +41,10 @@ everyone. Chita shows a Beta badge beside a beta, and beside any version before 
 Where commands and columns show is up to your manifest: see [sdk/MANIFEST.md](sdk/MANIFEST.md).
 
 1. Fork, and make `extensions/<your id>/` with `.tool/chita ext new` (see the README).
-   Write the extension on `sdk/rust` (`--sdk sdk/rust`) or `sdk/assemblyscript`.
+   Write the extension on `sdk/rust` (`--sdk sdk/rust`) or `sdk/assemblyscript`. Add
+   `screenshots/`: 1 to 10 PNG or JPEG pictures of it in Chita, at most 4 MB and 4096 pixels
+   a side, named with letters, digits, dots, dashes and underscores (`1-changes.png`): the
+   store shows them in that order.
 2. Run `scripts/check.sh extensions/<your id>` locally: it reads the manifest the way Chita
    does, refuses what the rules refuse, builds, tests, and checks the module's size.
 3. Open a pull request. The template asks what the extension does and why it needs each
