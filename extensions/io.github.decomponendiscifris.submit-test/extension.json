@@ -1,0 +1,39 @@
+{
+  "$schema": "https://raw.githubusercontent.com/decomponendiscifris/chita-extensions/main/sdk/extension.schema.json",
+  "api": 2,
+  "author": "Chita",
+  "contributes": {
+    "columns": [
+      {
+        "id": "size",
+        "title": "Bytes"
+      }
+    ],
+    "commands": [
+      {
+        "id": "hello",
+        "title": "Say Hello",
+        "when": "folder"
+      }
+    ],
+    "panels": [
+      {
+        "id": "folder",
+        "title": "Submit Test"
+      }
+    ]
+  },
+  "description": "Made to test `chita ext submit`: a command that says hello, a column with sizes and a panel. This pull request will be closed, not merged.",
+  "id": "io.github.decomponendiscifris.submit-test",
+  "module": "submit_test.wasm",
+  "name": "Submit Test",
+  "permissions": {
+    "files": [
+      {
+        "path": "folder"
+      }
+    ]
+  },
+  "summary": "A test of chita ext submit, not to be merged",
+  "version": "0.1.0"
+}
