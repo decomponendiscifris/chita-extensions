@@ -1,5 +1,5 @@
 {
-  "issued": "2026-12-23T13:03:19Z",
+  "issued": "2026-12-25T11:31:56Z",
   "extensions": [
     {
       "id": "it.urial.chita.git",
@@ -276,7 +276,7 @@
       "contributors": [
         "decomponendiscifris"
       ],
-      "downloads": 24,
+      "downloads": 26,
       "contexts": [
         {
           "title": "Git repository",
@@ -307,6 +307,6 @@
   ],
   "featured": "it.urial.chita.git",
   "signer": "2d216e5e51f98d22f18ae66e5c3f3610694de877f83e04663861831048a76343",
-  "signature": "fc218c9a933c78d863e29f848df147c2eed3152fd14b96abf5861ffce15b71249b95c7b4b920b42333665251a35a7427e637949801f5355aef70d37e0a1b6103",
-  "seal_all": "96ae6d3bf2fff1feff8b7190ce5a94d196a467eb9b3d569eb9def3fa2b3758bcfabaf43b710b1ac18e098d393377ce249e8cfb55dc1685ca2c8e3b19cefea003"
+  "signature": "c463f62321ccfe4578c30c8f747e4930b0d4869c21bdd9a64edffe66bd48118eeae89f4566ceabfeada68b1d08f978d8c2a631593e5c0a9181c35edae3790b0a",
+  "seal_all": "7a216b5446267179711552a9c6cd7c3986da49e1c28b2ed47f354828723a666371eb40e375b4e887763d8dd9176c77143ff62cd8e4c1b1ae35d95ef8b4c36304"
 }
